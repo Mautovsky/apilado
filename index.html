@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de apilado</title>
+<meta name="theme-color" content="#16301f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm field tool, precise, quiet
+   IDEA: a focus stack seen side on, slices through a mushroom
+   PICTURE: the subject cut by the computed number of focus planes, live
+   COLOUR and TYPE: moss ground, spore white, one fungus orange accent; Figtree
+   LAYOUT: result and picture on top, controls in one column, pro below */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f3,#0e1a13);--card:light-dark(#ffffff,#16261c);--ink:light-dark(#13221a,#e9efe9);--mute:light-dark(#5b6b61,#9db1a4);--moss:light-dark(#1f4d36,#7fc29b);--line:light-dark(#dfe5df,#25392c);--acc:#e0592a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);background:#16301f;color:#eaf3ec}
+header b{font-size:18px}
+.lang{display:flex;gap:4px}.lang button{background:none;border:1px solid #ffffff40;color:inherit;border-radius:8px;min-height:36px;padding:0 10px;font:inherit;cursor:pointer}.lang button.on{background:#eaf3ec;color:#16301f}
+main{max-width:1000px;margin:auto;padding:16px max(4vw,16px) 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.res{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--moss)}
+.big small{font-size:20px;font-weight:600;color:var(--mute);margin-left:6px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:14px}
+.kv div{font-size:14px;color:var(--mute)}.kv strong{display:block;font-size:22px;color:var(--ink);white-space:nowrap}
+.warn{margin-top:12px;font-size:14px;padding:8px 12px;border-radius:10px;background:#e0592a1f;color:light-dark(#9a3410,#ffb08f)}
+.fig{position:relative;min-height:240px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--moss);color:var(--card);border-color:var(--moss)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:46px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font:inherit;cursor:pointer}
+.lock{position:relative}.lock.off>*:not(.veil){filter:blur(3px);opacity:.45;pointer-events:none;user-select:none}
+.veil{display:none}.lock.off .veil{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:16px}
+.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mute);font-weight:600}
+tr.cur td{color:var(--moss);font-weight:700}
+.scroll{overflow-x:auto}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);max-width:420px;width:calc(100% - 32px);padding:20px}dialog::backdrop{background:#0008}
+.note{font-size:13px;color:var(--mute)}
+#go{position:fixed;inset:0;z-index:9;background:#0e1a13;color:#eaf3ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}#go[hidden]{display:none}#goN{font-size:clamp(72px,22vw,140px);font-weight:800;line-height:1}#goTap{width:min(100%,420px);min-height:120px;font-size:24px}#go .ghost{color:#eaf3ec;border-color:#ffffff40}
+footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-weight:600}
+@media(prefers-reduced-motion:no-preference){#planes line{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<header><b data-t="title">Calculadora de apilado</b><div class="lang"><button id="les">ES</button><button id="len">EN</button></div></header>
+<main>
+<section class="card res">
+  <div>
+    <div class="note" data-t="need">Necesitas</div>
+    <div class="big"><span id="oShots">0</span><small data-t="photos">fotos</small></div>
+    <div class="kv">
+      <div><span data-t="step">Paso entre fotos</span><strong id="oStep"></strong></div>
+      <div><span data-t="dof">Profundidad por foto</span><strong id="oDof"></strong></div>
+      <div><span data-t="neff">Apertura efectiva</span><strong id="oNeff"></strong></div>
+      <div id="railBox" hidden><span data-t="rail">Giro del carril</span><strong id="oRail"></strong></div>
+    </div>
+    <div class="warn" id="oWarn" hidden></div>
+    <button class="btn" id="goStart" style="margin-top:14px" data-t="goStart">Modo disparo guiado (Pro)</button>
+  </div>
+  <div class="fig"><svg id="pic" viewBox="0 0 300 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+</section>
+
+<section class="card">
+  <h2 data-t="basic">Tu toma</h2>
+  <label for="sensor" data-t="sensor">Sensor</label>
+  <select id="sensor"></select>
+  <div class="row">
+    <div><label for="mag" data-t="mag">Aumento (x)</label><input id="mag" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="1"></div>
+    <div><label for="fn" data-t="fn">Diafragma (f/)</label><input id="fn" type="number" inputmode="decimal" min="1" max="45" step="0.1" value="8"></div>
+  </div>
+  <div class="row">
+    <div><label for="depth" ><span data-t="depth">Profundidad del sujeto</span> (<span class="uu">mm</span>)</label><input id="depth" type="number" inputmode="decimal" min="0.1" step="0.5" value="10"></div>
+    <div><label for="ov" data-t="ov">Solape</label><select id="ov"><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></div>
+  </div>
+  <label for="crit" data-t="crit">Nitidez</label>
+  <select id="crit"><option value="1" data-t="std">Estándar (redes, pantalla)</option><option value="0.5" data-t="hi">Alta (impresión, recortes)</option></select>
+</section>
+
+<section class="card lock" id="proModes">
+  <h2 data-t="railT">Carril y unidades</h2>
+  <label for="unit" data-t="units">Unidades</label>
+  <select id="unit"><option value="mm">mm</option><option value="in" data-t="inches">pulgadas</option></select>
+  <label for="pitch" ><span data-t="pitch">¿Cuánto avanza tu carril con una vuelta completa de la rueda?</span> (<span class="uu">mm</span>)</label>
+  <input id="pitch" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1">
+  <p class="note" data-t="pitchNote">Viene en las especificaciones del carril (muchos avanzan 1 mm por vuelta). Con ese dato, la app te dice cuántos grados girar la rueda entre foto y foto.</p>
+  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
+</section>
+
+<section class="card lock" id="proProf">
+  <h2 data-t="profiles">Mis equipos guardados</h2>
+  <div class="chips" id="profList"></div>
+  <p class="note" id="profEmpty" data-t="empty">Aún no has guardado ninguno.</p>
+  <div class="row" style="margin-top:8px"><input id="profName" data-tp="pname" placeholder="Ej. Sony A7 + 90 mm"><button class="ghost" id="profSave" data-t="save">Guardar actual</button></div>
+  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
+</section>
+
+<section class="card lock" id="proMag">
+  <h2 data-t="magT">¿Qué aumento tengo?</h2>
+  <div class="row">
+    <div><label for="aF" data-t="aF">Focal (mm)</label><input id="aF" type="number" inputmode="decimal" min="10" value="100"></div>
+    <div><label for="aM" data-t="aM">Aumento máx. del objetivo</label><input id="aM" type="number" inputmode="decimal" min="0" step="0.05" value="1"></div>
+  </div>
+  <div class="row">
+    <div><label for="aE" data-t="aE">Tubos de extensión (mm)</label><input id="aE" type="number" inputmode="decimal" min="0" value="0"></div>
+    <div><label for="aD" data-t="aD">Lente de aproximación</label><select id="aD"><option value="0" data-t="none">Ninguna</option><option value="4.8">Raynox DCR-150 (+4,8)</option><option value="8">Raynox DCR-250 (+8)</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="10">+10</option></select></div>
+  </div>
+  <p id="aOut" style="font-size:18px;font-weight:600;margin:12px 0 6px"></p>
+  <button class="ghost" id="aUse" data-t="use">Usar este aumento</button>
+  <label for="aW" data-t="aW">O mide: ancho que sale en la foto (mm)</label>
+  <div class="row"><input id="aW" type="number" inputmode="decimal" min="0" step="0.5" placeholder="36"><button class="ghost" id="aWUse" data-t="use">Usar este aumento</button></div>
+  <p class="note" id="aWOut"></p>
+  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
+</section>
+
+<section class="card lock" id="proAp">
+  <h2 data-t="apT">Diafragma óptimo</h2>
+  <label for="mp" data-t="mp">Megapíxeles de tu cámara</label>
+  <input id="mp" type="number" inputmode="decimal" min="1" step="1" value="24">
+  <p id="apOut" style="font-size:18px;font-weight:600;margin:12px 0 6px"></p>
+  <p class="note" data-t="apNote">Con apilado no hace falta cerrar: es mejor más fotos a un diafragma nítido que pocas a f/16.</p>
+  <button class="ghost" id="apUse" data-t="apUse">Usar el más nítido</button>
+  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
+</section>
+
+<section class="card lock wide" id="proTable">
+  <h2 data-t="table">Tabla por aumento</h2>
+  <div class="scroll"><table><thead><tr><th data-t="tmag">Aumento</th><th data-t="tneff">f/ efectivo</th><th data-t="tdof">Prof. por foto</th><th data-t="tstep">Paso</th><th data-t="tshots">Fotos</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
+</section>
+</main>
+<footer>
+  <p><button class="btn" id="unlockMain" data-unlock data-t="unlockAll">Desbloquear Pro (pago único)</button></p>
+  <p><a id="skool" href="#" data-t="skool">Únete a mi comunidad de macro</a></p>
+</footer>
+
+<div id="go" hidden>
+  <div class="note" style="color:#9db1a4" data-t="goShot">Foto</div>
+  <div id="goN">1</div>
+  <div id="goOf" style="font-size:20px"></div>
+  <div id="goMove" style="font-size:22px;font-weight:600"></div>
+  <button class="btn" id="goTap" data-t="goTap">Hecha, siguiente</button>
+  <div class="row" style="width:min(100%,420px)"><button class="ghost" id="goBack" data-t="goBack">Atrás</button><button class="ghost" id="goExit" data-t="goExit">Salir</button></div>
+</div>
+<dialog id="dlg">
+  <h2 data-t="unlockT">Desbloquear Pro</h2>
+  <p class="note" data-t="unlockD">Pago único, sin anuncios ni suscripción. Si ya tienes un código, introdúcelo aquí.</p>
+  <input id="code" placeholder="MACRO-XXXX-XXXX" autocapitalize="characters">
+  <p class="note" id="codeMsg"></p>
+  <div class="row"><button class="ghost" id="dClose" data-t="close">Cerrar</button><button class="btn" id="dOk" data-t="activate">Activar</button></div>
+</dialog>
+
+<script>
+{
+const SKOOL_URL = ''; // pon aquí el enlace de tu comunidad de Skool
+const SENSORS=[['ff','Full frame',0.03,36,1.5],['apsc','APS-C (Sony, Nikon, Fuji)',0.02,23.5,1.5],['canon','APS-C Canon',0.019,22.3,1.5],['m43','Micro 4/3',0.015,17.3,4/3],['one','1"',0.011,13.2,1.5]];
+const T={es:{},en:{title:'Focus stacking calculator',need:'You need',photos:'shots',step:'Step between shots',dof:'Depth per shot',neff:'Effective aperture',rail:'Rail rotation',basic:'Your shot',sensor:'Sensor',mag:'Magnification (x)',fn:'Aperture (f/)',depth:'Subject depth',ov:'Overlap',crit:'Sharpness',std:'Standard (social, screen)',hi:'High (print, crops)',railT:'Rail and units',units:'Units',inches:'inches',pitch:'How far does your rail move with one full turn of the knob?',pitchNote:'It is in the rail specs (many move 1 mm per turn). With it, the app tells you how many degrees to turn the knob between shots.',goStart:'Guided shooting mode (Pro)',goShot:'Shot',goTap:'Done, next',goBack:'Back',goExit:'Exit',goOf:'of',goMove:'Now move',goEnd:'Stack complete!',goFirst:'Focus on the nearest point and shoot',magT:'What magnification do I have?',aF:'Focal length (mm)',aM:'Lens max magnification',aE:'Extension tubes (mm)',aD:'Close-up lens',none:'None',use:'Use this magnification',aW:'Or measure: width shown in the photo (mm)',apT:'Best aperture',mp:'Camera megapixels',apNote:'With stacking you don\'t need to stop down: more shots at a sharp aperture beat a few at f/16.',apUse:'Use the sharpest',from:'From',to:'to',atMin:'at minimum focus',sharp:'Sharpest up to',limit:'acceptable up to',approx:'approx.',pro:'Pro feature',unlock:'Unlock',profiles:'My saved gear',empty:'Nothing saved yet.',pname:'E.g. Sony A7 + 90 mm',save:'Save current',table:'Table by magnification',tmag:'Magnification',tneff:'Effective f/',tdof:'Depth/shot',tstep:'Step',tshots:'Shots',unlockAll:'Unlock Pro (one-time payment)',skool:'Join my macro community',unlockT:'Unlock Pro',unlockD:'One-time payment, no ads, no subscription. If you already have a code, enter it here.',close:'Close',activate:'Activate',bad:'That code is not valid.',ok:'Pro unlocked. Thank you!',diff1:'Diffraction starts to soften detail. Open up a bit if you can.',diff2:'Strong diffraction: the image will look soft. Open the aperture.',soon:'Community coming soon',turn:'turn'}};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('stk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('stk_'+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang',(navigator.language||'es').startsWith('es')?'es':'en');
+let last=null,gi=0,lock=null,pro=store.get('pro',false), profs=store.get('profs',[]);
+// guarda el texto español original
+document.querySelectorAll('[data-t]').forEach(e=>T.es[e.dataset.t]=e.textContent);
+T.es.pname='Ej. Sony A7 + 90 mm';Object.assign(T.es,{bad:'Ese código no es válido.',ok:'Pro desbloqueado. ¡Gracias!',diff1:'La difracción empieza a suavizar el detalle. Abre un poco si puedes.',diff2:'Difracción fuerte: la imagen saldrá blanda. Abre el diafragma.',soon:'Comunidad próximamente',turn:'vuelta',goOf:'de',goMove:'Ahora mueve',goEnd:'¡Apilado completo!',goFirst:'Enfoca el punto más cercano y dispara',from:'De',to:'a',atMin:'a mínima distancia',sharp:'Más nítido hasta',limit:'aceptable hasta',approx:'aprox.'});
+const t=k=>T[lang][k]||T.es[k]||k;
+const num=(v,d)=>v.toLocaleString(lang,{maximumFractionDigits:d});
+const U=()=>pro&&$('unit').value=='in'?'in':'mm';
+const fmtLen=mm=>U()=='in'?num(mm/25.4,mm<2.54?4:2)+' in':num(mm,mm<1?3:2)+' mm';
+
+$('sensor').innerHTML=SENSORS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+
+function calc(m,N,c,depth,ov){const dof=2*N*c*(m+1)/(m*m);const step=dof*(1-ov);return{dof,step,shots:Math.max(1,Math.ceil(depth/step)+1),neff:N*(1+m)}}
+function vals(){const s=SENSORS.find(x=>x[0]==$('sensor').value)||SENSORS[0];const f=U()=='in'?25.4:1;return{m:Math.max(0.1,+$('mag').value||1),N:Math.max(1,+$('fn').value||8),c:s[2]*(+$('crit').value),depth:Math.max(0.001,+$('depth').value||1)*f,ov:+$('ov').value,pitch:(+$('pitch').value||0)*f}}
+
+function draw(n){
+  const svg=$('pic'),k=Math.min(n,60),top=40,bot=210;
+  let l='';for(let i=0;i<k;i++){const y=top+(bot-top)*(k==1?0.5:i/(k-1));l+=`<line x1="20" x2="280" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--acc)" stroke-width="${k>30?0.6:1.1}" opacity=".75"/>`}
+  svg.innerHTML=`<defs><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#8a5326"/></linearGradient><linearGradient id="stem" x1="0" x2="1"><stop offset="0" stop-color="#efe6d6"/><stop offset="1" stop-color="#c9bba3"/></linearGradient></defs>
+  <ellipse cx="150" cy="214" rx="110" ry="10" fill="var(--moss)" opacity=".25"/>
+  <path d="M138 120 C136 160 132 190 128 212 L172 212 C168 190 164 160 162 120Z" fill="url(#stem)"/>
+  <path d="M60 128 C66 70 110 40 150 40 C190 40 234 70 240 128 C200 118 100 118 60 128Z" fill="url(#cap)"/>
+  <path d="M80 112 C110 104 190 104 220 112" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g id="planes">${l}</g>
+  <text x="290" y="34" text-anchor="end" font-size="12" fill="var(--mute)">${n>60?'60 / '+n:''}</text>`;
+}
+
+function render(){
+  const v=vals(),r=calc(v.m,v.N,v.c,v.depth,v.ov);
+  $('oShots').textContent=r.shots;$('oStep').textContent=fmtLen(r.step);$('oDof').textContent=fmtLen(r.dof);$('oNeff').textContent='f/'+num(r.neff,1);
+  const w=$('oWarn');w.hidden=r.neff<=16;w.textContent=r.neff>22?t('diff2'):t('diff1');
+  const showRail=pro&&v.pitch>0;$('railBox').hidden=!showRail;
+  if(showRail)$('oRail').textContent=num(r.step/v.pitch*360,1)+'° · 1/'+num(v.pitch/r.step,0)+' '+t('turn');
+  draw(r.shots);last=r;last.pitch=v.pitch;
+  document.querySelectorAll('.uu').forEach(e=>e.textContent=U()=='in'?'in':'mm');
+  $('tbody').innerHTML=[0.5,0.75,1,1.5,2,2.5,3,4,5].map(m=>{const x=calc(m,v.N,v.c,v.depth,v.ov);return`<tr class="${Math.abs(m-v.m)<.01?'cur':''}"><td>${num(m,2)}x</td><td>f/${num(x.neff,1)}</td><td>${fmtLen(x.dof)}</td><td>${fmtLen(x.step)}</td><td>${x.shots}</td></tr>`}).join('');
+  $('profList').innerHTML=profs.map((p,i)=>`<span class="chip" style="display:inline-flex;align-items:center;gap:6px"><button class="chip" style="border:0;min-height:36px;padding:0 4px" data-p="${i}"></button><button class="chip" style="border:0;min-height:36px;padding:0 6px" data-x="${i}" aria-label="x">×</button></span>`).join('');
+  $('profList').querySelectorAll('[data-p]').forEach(b=>b.textContent=profs[b.dataset.p].name);
+  $('profEmpty').hidden=profs.length>0;
+  store.set('last',{s:$('sensor').value,m:$('mag').value,f:$('fn').value,d:$('depth').value,o:$('ov').value,c:$('crit').value,p:$('pitch').value,u:$('unit').value,mp:$('mp').value});
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  $('les').classList.toggle('on',lang=='es');$('len').classList.toggle('on',lang=='en');
+  const sk=$('skool');if(SKOOL_URL){sk.href=SKOOL_URL}else{sk.removeAttribute('href');sk.textContent=t('soon')}
+  render();
+}
+function applyPro(){['proModes','proProf','proTable','proMag','proAp'].forEach(id=>$(id).classList.toggle('off',!pro));$('unlockMain').hidden=pro;render()}
+
+// Código de desbloqueo comprobado sin servidor: MACRO-XXXX-XXXX donde la suma de caracteres cumple una regla
+function validCode(c){c=c.trim().toUpperCase();if(!/^MACRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c))return false;let s=0;for(const ch of c.slice(6))s+=ch.charCodeAt(0);return s%37===11}
+
+const l0=store.get('last',null);
+if(l0){$('sensor').value=l0.s;$('mag').value=l0.m;$('fn').value=l0.f;$('depth').value=l0.d;$('ov').value=l0.o;$('crit').value=l0.c;$('pitch').value=l0.p||'';$('unit').value=l0.u||'mm';if(l0.mp)$('mp').value=l0.mp}
+['sensor','mag','fn','depth','ov','crit','pitch','unit'].forEach(id=>$(id).addEventListener('input',()=>render()));
+$('les').onclick=()=>{lang='es';store.set('lang',lang);applyLang();acc()};$('len').onclick=()=>{lang='en';store.set('lang',lang);applyLang();acc()};
+$('profSave').onclick=()=>{const name=$('profName').value.trim()||$('sensor').selectedOptions[0].text+' f/'+$('fn').value;profs.push({name,s:$('sensor').value,m:$('mag').value,f:$('fn').value,c:$('crit').value,p:$('pitch').value,mp:$('mp').value});store.set('profs',profs);$('profName').value='';render()};
+$('profList').addEventListener('click',e=>{const p=e.target.closest('[data-p]'),x=e.target.closest('[data-x]');
+  if(x){profs.splice(+x.dataset.x,1);store.set('profs',profs);render()}
+  else if(p){const q=profs[+p.dataset.p];$('sensor').value=q.s;$('mag').value=q.m;$('fn').value=q.f;$('crit').value=q.c;$('pitch').value=q.p||'';if(q.mp)$('mp').value=q.mp;render();acc()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-unlock]')){$('codeMsg').textContent='';$('dlg').showModal()}});
+$('dClose').onclick=()=>$('dlg').close();
+$('dOk').onclick=()=>{if(validCode($('code').value)){pro=true;store.set('pro',true);$('codeMsg').textContent=t('ok');applyPro();setTimeout(()=>$('dlg').close(),900)}else $('codeMsg').textContent=t('bad')};
+
+function goShow(){const n=last.shots;
+  if(gi>=n){$('goN').textContent='✓';$('goOf').textContent=t('goEnd');$('goMove').textContent='';$('goTap').hidden=true;return}
+  $('goTap').hidden=false;$('goN').textContent=gi+1;$('goOf').textContent=t('goOf')+' '+n;
+  $('goMove').textContent=gi==0?t('goFirst'):t('goMove')+' '+fmtLen(last.step)+(last.pitch>0?' · '+num(last.step/last.pitch*360,0)+'°':'')}
+$('goStart').onclick=async()=>{if(!pro){$('codeMsg').textContent='';$('dlg').showModal();return}
+  gi=0;$('go').hidden=false;goShow();try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+$('goTap').onclick=()=>{gi++;try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}goShow()};
+$('goBack').onclick=()=>{if(gi>0)gi--;goShow()};
+$('goExit').onclick=()=>{$('go').hidden=true;try{lock&&lock.release()}catch(e){}};
+function sens(){return SENSORS.find(x=>x[0]==$('sensor').value)||SENSORS[0]}
+function acc(){const f=+$('aF').value||100,m0=+$('aM').value||0,E=+$('aE').value||0,D=+$('aD').value||0;
+  const lo=E/f+f*D/1000,hi=m0+lo;$('aOut').textContent=(lo>0.01?t('from')+' '+num(lo,2)+'x '+t('to')+' ':'')+num(hi,2)+'x '+t('atMin')+' ('+t('approx')+')';
+  const w=+$('aW').value;$('aWOut').textContent=w>0?'= '+num(sens()[3]/w,2)+'x':'';
+  const s=sens(),mp=Math.max(1,+$('mp').value||24),px=Math.sqrt(mp*1e6*s[4]),pp=s[3]/px,m=Math.max(0.1,+$('mag').value||1);
+  const n1=2*pp/0.001342/(1+m),n2=3*pp/0.001342/(1+m);
+  $('apOut').textContent=t('sharp')+' f/'+num(n1,1)+' · '+t('limit')+' f/'+num(n2,1);
+  return{hi,n1,mag:w>0?s[3]/w:0}}
+['aF','aM','aE','aD','aW','mp','sensor','mag'].forEach(id=>$(id).addEventListener('input',acc));
+$('aUse').onclick=()=>{$('mag').value=+acc().hi.toFixed(2);render();acc()};
+$('aWUse').onclick=()=>{const a=acc();if(a.mag){$('mag').value=+a.mag.toFixed(2);render();acc()}};
+$('apUse').onclick=()=>{$('fn').value=+acc().n1.toFixed(1);render()};
+applyLang();applyPro();acc();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
