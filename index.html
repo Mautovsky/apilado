@@ -22,11 +22,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);background:#16301f;color:#eaf3ec}
 header b{font-size:18px}
 .lang{display:flex;gap:4px}.lang button{background:none;border:1px solid #ffffff40;color:inherit;border-radius:8px;min-height:36px;padding:0 10px;font:inherit;cursor:pointer}.lang button.on{background:#eaf3ec;color:#16301f}
-main{max-width:1000px;margin:auto;padding:16px max(4vw,16px) 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}}
+main{max-width:640px;margin:auto;padding:16px 16px 40px;display:grid;gap:14px}
+.move{font-size:18px;margin:10px 0 4px}.move strong{white-space:nowrap}
+.out{font-size:18px;font-weight:600;margin:12px 0 6px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;color:var(--mute)}details[open]>summary::after{content:"−"}
+.tool{border-top:1px solid var(--line)}.tool .body,.tool .veil{padding-bottom:12px}
+.sub{margin-top:12px;border-top:1px solid var(--line)}.sub summary{font-weight:600;color:var(--mute)}
+.veil{display:none}.lock.off .body{display:none}.lock.off .veil{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.lock.off summary{color:var(--mute)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.res{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
-@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
 .big{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--moss)}
 .big small{font-size:20px;font-weight:600;color:var(--mute);margin-left:6px}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:14px}
@@ -43,8 +48,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .chip.on{background:var(--moss);color:var(--card);border-color:var(--moss)}
 .btn{background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:46px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
 .ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font:inherit;cursor:pointer}
-.lock{position:relative}.lock.off>*:not(.veil){filter:blur(3px);opacity:.45;pointer-events:none;user-select:none}
-.veil{display:none}.lock.off .veil{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;padding:16px}
 .wide{grid-column:1/-1}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mute);font-weight:600}
 tr.cur td{color:var(--moss);font-weight:700}
@@ -59,20 +62,13 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
 <body>
 <header><b data-t="title">Calculadora de apilado</b><div class="lang"><button id="les">ES</button><button id="len">EN</button></div></header>
 <main>
-<section class="card res">
-  <div>
-    <div class="note" data-t="need">Necesitas</div>
-    <div class="big"><span id="oShots">0</span><small data-t="photos">fotos</small></div>
-    <div class="kv">
-      <div><span data-t="step">Paso entre fotos</span><strong id="oStep"></strong></div>
-      <div><span data-t="dof">Profundidad por foto</span><strong id="oDof"></strong></div>
-      <div><span data-t="neff">Apertura efectiva</span><strong id="oNeff"></strong></div>
-      <div id="railBox" hidden><span data-t="rail">Giro del carril</span><strong id="oRail"></strong></div>
-    </div>
-    <div class="warn" id="oWarn" hidden></div>
-    <button class="btn" id="goStart" style="margin-top:14px" data-t="goStart">Modo disparo guiado (Pro)</button>
-  </div>
-  <div class="fig"><svg id="pic" viewBox="0 0 300 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+<section class="card">
+  <div class="note" data-t="need">Necesitas</div>
+  <div class="big"><span id="oShots">0</span><small data-t="photos">fotos</small></div>
+  <p class="move"><span data-t="step">Mueve el enfoque</span> <strong id="oStep"></strong> <span data-t="between">entre foto y foto</span><span id="railBox" hidden> · <strong id="oRail"></strong></span></p>
+  <p class="note"><span data-t="dof">Profundidad por foto</span> <span id="oDof"></span> · <span data-t="neff">apertura efectiva</span> <span id="oNeff"></span></p>
+  <div class="warn" id="oWarn" hidden></div>
+  <button class="btn" id="goStart" style="margin-top:14px;width:100%" data-t="goStart">Modo disparo guiado (Pro)</button>
 </section>
 
 <section class="card">
@@ -83,70 +79,73 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
     <div><label for="mag" data-t="mag">Aumento (x)</label><input id="mag" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="1"></div>
     <div><label for="fn" data-t="fn">Diafragma (f/)</label><input id="fn" type="number" inputmode="decimal" min="1" max="45" step="0.1" value="8"></div>
   </div>
-  <div class="row">
-    <div><label for="depth" ><span data-t="depth">Profundidad del sujeto</span> (<span class="uu">mm</span>)</label><input id="depth" type="number" inputmode="decimal" min="0.1" step="0.5" value="10"></div>
-    <div><label for="ov" data-t="ov">Solape</label><select id="ov"><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></div>
-  </div>
+  <label for="depth"><span data-t="depth">Profundidad del sujeto</span> (<span class="uu">mm</span>)</label><input id="depth" type="number" inputmode="decimal" min="0.1" step="0.5" value="10">
   <p class="note" data-t="sizes">Orientativo: estambres 2-5 mm · Mycena 5-10 mm · flor pequeña 10-20 mm · flor o seta mediana 20-40 mm.</p>
-  <label for="crit" data-t="crit">Nitidez</label>
-  <select id="crit"><option value="1" data-t="std">Estándar (redes, pantalla)</option><option value="0.5" data-t="hi">Alta (impresión, recortes)</option></select>
+  <details class="sub"><summary data-t="fine">Ajustes finos</summary>
+    <div class="row">
+      <div><label for="ov" data-t="ov">Solape</label><select id="ov"><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></div>
+      <div><label for="unit" data-t="units">Unidades (Pro)</label><select id="unit"><option value="mm">mm</option><option value="in" data-t="inches">pulgadas</option></select></div>
+    </div>
+    <label for="crit" data-t="crit">Nitidez</label>
+    <select id="crit"><option value="1" data-t="std">Estándar (redes, pantalla)</option><option value="0.5" data-t="hi">Alta (impresión, recortes)</option></select>
+  </details>
 </section>
 
-<section class="card lock" id="proModes">
-  <h2 data-t="railT">Carril y unidades</h2>
-  <label for="unit" data-t="units">Unidades</label>
-  <select id="unit"><option value="mm">mm</option><option value="in" data-t="inches">pulgadas</option></select>
-  <label for="pitch" ><span data-t="pitch">¿Cuánto avanza tu carril con una vuelta completa de la rueda?</span> (<span class="uu">mm</span>)</label>
-  <input id="pitch" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1">
-  <p class="note" data-t="pitchNote">Viene en las especificaciones del carril (muchos avanzan 1 mm por vuelta). Con ese dato, la app te dice cuántos grados girar la rueda entre foto y foto.</p>
-  <label for="turns" data-t="turns">Medir la profundidad: vueltas desde el punto más cercano al más lejano</label>
-  <div class="row"><input id="turns" type="number" inputmode="decimal" min="0" step="0.25" placeholder="3,25"><button class="ghost" id="turnsUse" data-t="turnsUse">Usar como profundidad</button></div>
-  <p class="note" id="turnsOut"></p>
-  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
-</section>
+<section class="card">
+  <h2 data-t="tools">Herramientas Pro</h2>
+  <div id="proBanner" class="note" style="margin-bottom:8px"><span data-t="proBanner">Desbloquea todas con un pago único.</span></div>
 
-<section class="card lock" id="proProf">
-  <h2 data-t="profiles">Mis equipos guardados</h2>
-  <div class="chips" id="profList"></div>
-  <p class="note" id="profEmpty" data-t="empty">Aún no has guardado ninguno.</p>
-  <div class="row" style="margin-top:8px"><input id="profName" data-tp="pname" placeholder="Ej. Sony A7 + 90 mm"><button class="ghost" id="profSave" data-t="save">Guardar actual</button></div>
-  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
-</section>
+  <details class="tool lock" id="proModes"><summary data-t="railT">Medir la profundidad con el carril</summary>
+    <div class="body">
+      <p class="note" data-t="railHow">Enfoca el punto más cercano y apunta la posición del carril. Luego enfoca el más lejano y apunta la nueva posición.</p>
+      <div class="row">
+        <div><label for="rS"><span data-t="rS">Posición inicial</span> (<span class="uu">mm</span>)</label><input id="rS" type="number" inputmode="decimal" step="0.1" placeholder="12,0"></div>
+        <div><label for="rE"><span data-t="rE">Posición final</span> (<span class="uu">mm</span>)</label><input id="rE" type="number" inputmode="decimal" step="0.1" placeholder="18,5"></div>
+      </div>
+      <p class="note" id="turnsOut"></p>
+      <button class="ghost" id="turnsUse" data-t="turnsUse">Usar como profundidad</button>
+      <label for="pitch"><span data-t="pitch">Avance por vuelta de la rueda (opcional)</span> (<span class="uu">mm</span>)</label>
+      <input id="pitch" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1">
+      <p class="note" data-t="pitchNote">Si lo rellenas, la app también te dice cuántos grados girar la rueda entre fotos.</p>
+    </div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
 
-<section class="card lock" id="proMag">
-  <h2 data-t="magT">¿Qué aumento tengo?</h2>
-  <div class="row">
-    <div><label for="aF" data-t="aF">Focal (mm)</label><input id="aF" type="number" inputmode="decimal" min="10" value="100"></div>
-    <div><label for="aM" data-t="aM">Aumento máx. del objetivo</label><input id="aM" type="number" inputmode="decimal" min="0" step="0.05" value="1"></div>
-  </div>
-  <div class="row">
-    <div><label for="aE" data-t="aE">Tubos de extensión (mm)</label><input id="aE" type="number" inputmode="decimal" min="0" value="0"></div>
-    <div><label for="aD" data-t="aD">Lente de aproximación</label><select id="aD"><option value="0" data-t="none">Ninguna</option><option value="4.8">Raynox DCR-150 (+4,8)</option><option value="8">Raynox DCR-250 (+8)</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="10">+10</option></select></div>
-  </div>
-  <p id="aOut" style="font-size:18px;font-weight:600;margin:12px 0 6px"></p>
-  <button class="ghost" id="aUse" data-t="use">Usar este aumento</button>
-  <label for="aW" data-t="aW">O mide: ancho que sale en la foto (mm)</label>
-  <div class="row"><input id="aW" type="number" inputmode="decimal" min="0" step="0.5" placeholder="36"><button class="ghost" id="aWUse" data-t="use">Usar este aumento</button></div>
-  <p class="note" id="aWOut"></p>
-  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
-</section>
+  <details class="tool lock" id="proMag"><summary data-t="magT">¿Qué aumento tengo?</summary>
+    <div class="body">
+      <div class="row">
+        <div><label for="aF" data-t="aF">Focal (mm)</label><input id="aF" type="number" inputmode="decimal" min="10" value="100"></div>
+        <div><label for="aM" data-t="aM">Aumento máx. del objetivo</label><input id="aM" type="number" inputmode="decimal" min="0" step="0.05" value="1"></div>
+      </div>
+      <div class="row">
+        <div><label for="aE" data-t="aE">Tubos de extensión (mm)</label><input id="aE" type="number" inputmode="decimal" min="0" value="0"></div>
+        <div><label for="aD" data-t="aD">Lente de aproximación</label><select id="aD"><option value="0" data-t="none">Ninguna</option><option value="4.8">Raynox DCR-150 (+4,8)</option><option value="8">Raynox DCR-250 (+8)</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="10">+10</option></select></div>
+      </div>
+      <p id="aOut" class="out"></p>
+      <button class="ghost" id="aUse" data-t="use">Usar este aumento</button>
+      <label for="aW" data-t="aW">O mide: ancho que sale en la foto (mm)</label>
+      <div class="row"><input id="aW" type="number" inputmode="decimal" min="0" step="0.5" placeholder="36"><button class="ghost" id="aWUse" data-t="use">Usar este aumento</button></div>
+      <p class="note" id="aWOut"></p>
+    </div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
 
-<section class="card lock" id="proAp">
-  <h2 data-t="apT">Diafragma óptimo</h2>
-  <label for="mp" data-t="mp">Megapíxeles de tu cámara</label>
-  <input id="mp" type="number" inputmode="decimal" min="1" step="1" value="24">
-  <p id="apOut" style="font-size:18px;font-weight:600;margin:12px 0 6px"></p>
-  <p class="note" data-t="apNote">Con apilado no hace falta cerrar: es mejor más fotos a un diafragma nítido que pocas a f/16.</p>
-  <button class="ghost" id="apUse" data-t="apUse">Usar el más nítido</button>
-  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
-</section>
+  <details class="tool lock" id="proAp"><summary data-t="apT">Diafragma óptimo</summary>
+    <div class="body">
+      <label for="mp" data-t="mp">Megapíxeles de tu cámara</label>
+      <input id="mp" type="number" inputmode="decimal" min="1" step="1" value="24">
+      <p id="apOut" class="out"></p>
+      <p class="note" data-t="apNote">Con apilado no hace falta cerrar: es mejor más fotos a un diafragma nítido que pocas a f/16.</p>
+      <button class="ghost" id="apUse" data-t="apUse">Usar el más nítido</button>
+    </div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
 
-<section class="card lock wide" id="proTable">
-  <h2 data-t="table">Tabla por aumento</h2>
-  <div class="scroll"><table><thead><tr><th data-t="tmag">Aumento</th><th data-t="tneff">f/ efectivo</th><th data-t="tdof">Prof. por foto</th><th data-t="tstep">Paso</th><th data-t="tshots">Fotos</th></tr></thead><tbody id="tbody"></tbody></table></div>
-  <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
+  <details class="tool lock" id="proProf"><summary data-t="profiles">Mis equipos guardados</summary>
+    <div class="body">
+      <div class="chips" id="profList"></div>
+      <p class="note" id="profEmpty" data-t="empty">Aún no has guardado ninguno.</p>
+      <div class="row" style="margin-top:8px"><input id="profName" data-tp="pname" placeholder="Ej. Sony A7 + 90 mm"><button class="ghost" id="profSave" data-t="save">Guardar actual</button></div>
+    </div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
+
+  <details class="tool lock" id="proTable"><summary data-t="table">Tabla por aumento</summary>
+    <div class="body"><div class="scroll"><table><thead><tr><th data-t="tmag">Aumento</th><th data-t="tneff">f/ efectivo</th><th data-t="tdof">Prof. por foto</th><th data-t="tstep">Paso</th><th data-t="tshots">Fotos</th></tr></thead><tbody id="tbody"></tbody></table></div></div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
 </section>
-<details class="card wide" id="help"><summary style="cursor:pointer;font-weight:700;min-height:28px" data-t="helpT">Instrucciones</summary><div class="hl" lang="es"><h2>Cómo se usa</h2>
+<details class="card" id="help"><summary data-t="helpT">Instrucciones</summary><div class="hl" lang="es"><h2>Cómo se usa</h2>
 <ol>
 <li><b>Mide tu sujeto.</b> Calcula la distancia entre el punto más cercano y el más lejano que quieres nítido. Con carril, usa la opción de medir por vueltas (Pro).</li>
 <li><b>Rellena tu toma:</b> sensor, aumento, diafragma y profundidad. Si no sabes tu aumento, usa "¿Qué aumento tengo?" (Pro).</li>
@@ -189,14 +188,14 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
 {
 const SKOOL_URL = ''; // pon aquí el enlace de tu comunidad de Skool
 const SENSORS=[['ff','Full frame',0.03,36,1.5],['apsc','APS-C (Sony, Nikon, Fuji)',0.02,23.5,1.5],['canon','APS-C Canon',0.019,22.3,1.5],['m43','Micro 4/3',0.015,17.3,4/3],['one','1"',0.011,13.2,1.5]];
-const T={es:{},en:{title:'Focus stacking calculator',need:'You need',photos:'shots',step:'Step between shots',dof:'Depth per shot',neff:'Effective aperture',rail:'Rail rotation',basic:'Your shot',sensor:'Sensor',mag:'Magnification (x)',fn:'Aperture (f/)',depth:'Subject depth',ov:'Overlap',crit:'Sharpness',std:'Standard (social, screen)',hi:'High (print, crops)',railT:'Rail and units',units:'Units',inches:'inches',pitch:'How far does your rail move with one full turn of the knob?',sizes:'Rough guide: stamens 2-5 mm · Mycena 5-10 mm · small flower 10-20 mm · flower or medium mushroom 20-40 mm.',turns:'Measure depth: turns from nearest to farthest point',turnsUse:'Use as depth',helpT:'Instructions',noPitch:'First enter how far your rail moves per turn.',pitchNote:'It is in the rail specs (many move 1 mm per turn). With it, the app tells you how many degrees to turn the knob between shots.',goStart:'Guided shooting mode (Pro)',goShot:'Shot',goTap:'Done, next',goBack:'Back',goExit:'Exit',goOf:'of',goMove:'Now move',goEnd:'Stack complete!',goFirst:'Focus on the nearest point and shoot',magT:'What magnification do I have?',aF:'Focal length (mm)',aM:'Lens max magnification',aE:'Extension tubes (mm)',aD:'Close-up lens',none:'None',use:'Use this magnification',aW:'Or measure: width shown in the photo (mm)',apT:'Best aperture',mp:'Camera megapixels',apNote:'With stacking you don\'t need to stop down: more shots at a sharp aperture beat a few at f/16.',apUse:'Use the sharpest',from:'From',to:'to',atMin:'at minimum focus',sharp:'Sharpest up to',limit:'acceptable up to',approx:'approx.',pro:'Pro feature',unlock:'Unlock',profiles:'My saved gear',empty:'Nothing saved yet.',pname:'E.g. Sony A7 + 90 mm',save:'Save current',table:'Table by magnification',tmag:'Magnification',tneff:'Effective f/',tdof:'Depth/shot',tstep:'Step',tshots:'Shots',unlockAll:'Unlock Pro (one-time payment)',skool:'Join my macro community',unlockT:'Unlock Pro',unlockD:'One-time payment, no ads, no subscription. If you already have a code, enter it here.',close:'Close',activate:'Activate',bad:'That code is not valid.',ok:'Pro unlocked. Thank you!',diff1:'Diffraction starts to soften detail. Open up a bit if you can.',diff2:'Strong diffraction: the image will look soft. Open the aperture.',soon:'Community coming soon',turn:'turn'}};
+const T={es:{},en:{title:'Focus stacking calculator',between:'between shots',fine:'Fine settings',tools:'Pro tools',proBanner:'Unlock them all with a one-time payment.',proOnly:'Available in the Pro version.',railHow:'Focus on the nearest point and note the rail position. Then focus on the farthest point and note the new position.',rS:'Start position',rE:'End position',need:'You need',photos:'shots',step:'Move focus',dof:'Depth per shot',neff:'effective aperture',rail:'Rail rotation',basic:'Your shot',sensor:'Sensor',mag:'Magnification (x)',fn:'Aperture (f/)',depth:'Subject depth',ov:'Overlap',crit:'Sharpness',std:'Standard (social, screen)',hi:'High (print, crops)',railT:'Measure depth with the rail',units:'Units (Pro)',inches:'inches',pitch:'Knob travel per turn (optional)',sizes:'Rough guide: stamens 2-5 mm · Mycena 5-10 mm · small flower 10-20 mm · flower or medium mushroom 20-40 mm.',turnsUse:'Use as depth',helpT:'Instructions',pitchNote:'If you fill it in, the app also tells you how many degrees to turn the knob between shots.',goStart:'Guided shooting mode (Pro)',goShot:'Shot',goTap:'Done, next',goBack:'Back',goExit:'Exit',goOf:'of',goMove:'Now move',goEnd:'Stack complete!',goFirst:'Focus on the nearest point and shoot',magT:'What magnification do I have?',aF:'Focal length (mm)',aM:'Lens max magnification',aE:'Extension tubes (mm)',aD:'Close-up lens',none:'None',use:'Use this magnification',aW:'Or measure: width shown in the photo (mm)',apT:'Best aperture',mp:'Camera megapixels',apNote:'With stacking you don\'t need to stop down: more shots at a sharp aperture beat a few at f/16.',apUse:'Use the sharpest',from:'From',to:'to',atMin:'at minimum focus',sharp:'Sharpest up to',limit:'acceptable up to',approx:'approx.',pro:'Pro feature',unlock:'Unlock',profiles:'My saved gear',empty:'Nothing saved yet.',pname:'E.g. Sony A7 + 90 mm',save:'Save current',table:'Table by magnification',tmag:'Magnification',tneff:'Effective f/',tdof:'Depth/shot',tstep:'Step',tshots:'Shots',unlockAll:'Unlock Pro (one-time payment)',skool:'Join my macro community',unlockT:'Unlock Pro',unlockD:'One-time payment, no ads, no subscription. If you already have a code, enter it here.',close:'Close',activate:'Activate',bad:'That code is not valid.',ok:'Pro unlocked. Thank you!',diff1:'Diffraction starts to soften detail. Open up a bit if you can.',diff2:'Strong diffraction: the image will look soft. Open the aperture.',soon:'Community coming soon',turn:'turn'}};
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('stk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('stk_'+k,JSON.stringify(v))}catch(e){}}};
 let lang=store.get('lang',(navigator.language||'es').startsWith('es')?'es':'en');
 let last=null,gi=0,lock=null,pro=store.get('pro',false), profs=store.get('profs',[]);
 // guarda el texto español original
 document.querySelectorAll('[data-t]').forEach(e=>T.es[e.dataset.t]=e.textContent);
-T.es.pname='Ej. Sony A7 + 90 mm';Object.assign(T.es,{bad:'Ese código no es válido.',ok:'Pro desbloqueado. ¡Gracias!',diff1:'La difracción empieza a suavizar el detalle. Abre un poco si puedes.',diff2:'Difracción fuerte: la imagen saldrá blanda. Abre el diafragma.',soon:'Comunidad próximamente',turn:'vuelta',noPitch:'Primero indica cuánto avanza tu carril por vuelta.',goOf:'de',goMove:'Ahora mueve',goEnd:'¡Apilado completo!',goFirst:'Enfoca el punto más cercano y dispara',from:'De',to:'a',atMin:'a mínima distancia',sharp:'Más nítido hasta',limit:'aceptable hasta',approx:'aprox.'});
+T.es.pname='Ej. Sony A7 + 90 mm';Object.assign(T.es,{bad:'Ese código no es válido.',ok:'Pro desbloqueado. ¡Gracias!',diff1:'La difracción empieza a suavizar el detalle. Abre un poco si puedes.',diff2:'Difracción fuerte: la imagen saldrá blanda. Abre el diafragma.',soon:'Comunidad próximamente',turn:'vuelta',goOf:'de',goMove:'Ahora mueve',goEnd:'¡Apilado completo!',goFirst:'Enfoca el punto más cercano y dispara',from:'De',to:'a',atMin:'a mínima distancia',sharp:'Más nítido hasta',limit:'aceptable hasta',approx:'aprox.'});
 const t=k=>T[lang][k]||T.es[k]||k;
 const num=(v,d)=>v.toLocaleString(lang,{maximumFractionDigits:d});
 const U=()=>pro&&$('unit').value=='in'?'in':'mm';
@@ -208,7 +207,7 @@ function calc(m,N,c,depth,ov){const dof=2*N*c*(m+1)/(m*m);const step=dof*(1-ov);
 function vals(){const s=SENSORS.find(x=>x[0]==$('sensor').value)||SENSORS[0];const f=U()=='in'?25.4:1;return{m:Math.max(0.1,+$('mag').value||1),N:Math.max(1,+$('fn').value||8),c:s[2]*(+$('crit').value),depth:Math.max(0.001,+$('depth').value||1)*f,ov:+$('ov').value,pitch:(+$('pitch').value||0)*f}}
 
 function draw(n){
-  const svg=$('pic'),k=Math.min(n,60),top=40,bot=210;
+  const svg=$('pic');if(!svg)return;const k=Math.min(n,60),top=40,bot=210;
   let l='';for(let i=0;i<k;i++){const y=top+(bot-top)*(k==1?0.5:i/(k-1));l+=`<line x1="20" x2="280" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--acc)" stroke-width="${k>30?0.6:1.1}" opacity=".75"/>`}
   svg.innerHTML=`<defs><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#8a5326"/></linearGradient><linearGradient id="stem" x1="0" x2="1"><stop offset="0" stop-color="#efe6d6"/><stop offset="1" stop-color="#c9bba3"/></linearGradient></defs>
   <ellipse cx="150" cy="214" rx="110" ry="10" fill="var(--moss)" opacity=".25"/>
@@ -242,7 +241,7 @@ function applyLang(){
   const sk=$('skool');if(SKOOL_URL){sk.href=SKOOL_URL}else{sk.removeAttribute('href');sk.textContent=t('soon')}
   render();
 }
-function applyPro(){['proModes','proProf','proTable','proMag','proAp'].forEach(id=>$(id).classList.toggle('off',!pro));$('unlockMain').hidden=pro;render()}
+function applyPro(){['proModes','proProf','proTable','proMag','proAp'].forEach(id=>$(id).classList.toggle('off',!pro));$('proBanner').hidden=pro;$('unit').disabled=!pro;$('unlockMain').hidden=pro;render()}
 
 // Código de desbloqueo comprobado sin servidor: MACRO-XXXX-XXXX donde la suma de caracteres cumple una regla
 function validCode(c){c=c.trim().toUpperCase();if(!/^MACRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c))return false;let s=0;for(const ch of c.slice(6))s+=ch.charCodeAt(0);return s%37===11}
@@ -280,9 +279,10 @@ function acc(){const f=+$('aF').value||100,m0=+$('aM').value||0,E=+$('aE').value
 $('aUse').onclick=()=>{$('mag').value=+acc().hi.toFixed(2);render();acc()};
 $('aWUse').onclick=()=>{const a=acc();if(a.mag){$('mag').value=+a.mag.toFixed(2);render();acc()}};
 $('apUse').onclick=()=>{$('fn').value=+acc().n1.toFixed(1);render()};
-$('turnsUse').onclick=()=>{const p=+$('pitch').value,n=+$('turns').value;
-  if(!(p>0)){$('turnsOut').textContent=t('noPitch');return}
-  if(n>0){$('depth').value=+(p*n).toFixed(3);$('turnsOut').textContent='= '+num(p*n,3)+' '+(U()=='in'?'in':'mm');render()}};
+function railM(){const a=$('rS').value,b=$('rE').value;if(a===''||b===''){$('turnsOut').textContent='';return 0}
+  const d=Math.abs(+b-+a);$('turnsOut').textContent='= '+num(d,2)+' '+(U()=='in'?'in':'mm');return d}
+['rS','rE'].forEach(id=>$(id).addEventListener('input',railM));
+$('turnsUse').onclick=()=>{const d=railM();if(d>0){$('depth').value=+d.toFixed(3);render()}};
 applyLang();applyPro();acc();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
