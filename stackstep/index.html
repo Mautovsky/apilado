@@ -178,8 +178,10 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
 </div>
 <dialog id="dlg">
   <h2 data-t="unlockT">Desbloquear Pro</h2>
-  <p class="note" data-t="unlockD">Pago único, sin anuncios ni suscripción. Si ya tienes un código, introdúcelo aquí.</p>
-  <input id="code" placeholder="MACRO-XXXX-XXXX" autocapitalize="characters">
+  <p class="note" data-t="unlockD">Pago único, sin anuncios ni suscripción. Al comprar recibirás por email una clave de licencia.</p>
+  <p><a class="btn" id="buyPro" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none" data-t="buy">Comprar Pro</a></p>
+  <label for="code" data-t="haveKey">¿Ya la tienes? Pégala aquí:</label>
+  <input id="code" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocapitalize="characters" autocomplete="off" spellcheck="false">
   <p class="note" id="codeMsg"></p>
   <div class="row"><button class="ghost" id="dClose" data-t="close">Cerrar</button><button class="btn" id="dOk" data-t="activate">Activar</button></div>
 </dialog>
@@ -187,15 +189,18 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
 <script>
 {
 const SKOOL_URL = ''; // pon aquí el enlace de tu comunidad de Skool
+// Cobro con Gumroad: enlace del producto StackStep Pro y su "product ID" (Gumroad → producto → Contenido → Clave de licencia)
+const PRO_BUY_URL = '';
+const GUMROAD_PRODUCT_ID = '';
 const SENSORS=[['ff','Full frame',0.03,36,1.5],['apsc','APS-C (Sony, Nikon, Fuji)',0.02,23.5,1.5],['canon','APS-C Canon',0.019,22.3,1.5],['m43','Micro 4/3',0.015,17.3,4/3],['one','1"',0.011,13.2,1.5]];
-const T={es:{},en:{title:'StackStep · Focus stacking calculator',between:'between shots',fine:'Fine settings',tools:'Pro tools',proBanner:'Unlock them all with a one-time payment.',proOnly:'Available in the Pro version.',railHow:'Focus on the nearest point and note the rail position. Then focus on the farthest point and note the new position.',rS:'Start position',rE:'End position',need:'You need',photos:'shots',step:'Move focus',dof:'Depth per shot',neff:'effective aperture',rail:'Rail rotation',basic:'Your shot',sensor:'Sensor',mag:'Magnification (x)',fn:'Aperture (f/)',depth:'Subject depth',ov:'Overlap',crit:'Sharpness',std:'Standard (social, screen)',hi:'High (print, crops)',railT:'Measure depth with the rail',units:'Units (Pro)',inches:'inches',pitch:'Knob travel per turn (optional)',sizes:'You can measure it with the "Measure depth with the rail" tool below.',turnsUse:'Use as depth',helpT:'Instructions',pitchNote:'If you fill it in, the app also tells you how many degrees to turn the knob between shots.',goStart:'Guided shooting mode (Pro)',goShot:'Shot',goTap:'Done, next',goBack:'Back',goExit:'Exit',goOf:'of',goMove:'Now move',goEnd:'Stack complete!',goFirst:'Focus on the nearest point and shoot',magT:'What magnification do I have?',aF:'Focal length (mm)',aM:'Lens max magnification',aE:'Extension tubes (mm)',aD:'Close-up lens',none:'None',use:'Use this magnification',aW:'Or measure: width shown in the photo (mm)',apT:'Best aperture',mp:'Camera megapixels',apNote:'With stacking you don\'t need to stop down: more shots at a sharp aperture beat a few at f/16.',apUse:'Use the sharpest',from:'From',to:'to',atMin:'at minimum focus',sharp:'Sharpest up to',limit:'acceptable up to',approx:'approx.',pro:'Pro feature',unlock:'Unlock',profiles:'My saved gear',empty:'Nothing saved yet.',pname:'E.g. Sony A7 + 90 mm',save:'Save current',table:'Table by magnification',tmag:'Magnification',tneff:'Effective f/',tdof:'Depth/shot',tstep:'Step',tshots:'Shots',unlockAll:'Unlock Pro (one-time payment)',skool:'Join my macro community',unlockT:'Unlock Pro',unlockD:'One-time payment, no ads, no subscription. If you already have a code, enter it here.',close:'Close',activate:'Activate',bad:'That code is not valid.',ok:'Pro unlocked. Thank you!',diff1:'Diffraction starts to soften detail. Open up a bit if you can.',diff2:'Strong diffraction: the image will look soft. Open the aperture.',soon:'Community coming soon',turn:'turn'}};
+const T={es:{},en:{title:'StackStep · Focus stacking calculator',between:'between shots',fine:'Fine settings',tools:'Pro tools',proBanner:'Unlock them all with a one-time payment.',proOnly:'Available in the Pro version.',railHow:'Focus on the nearest point and note the rail position. Then focus on the farthest point and note the new position.',rS:'Start position',rE:'End position',need:'You need',photos:'shots',step:'Move focus',dof:'Depth per shot',neff:'effective aperture',rail:'Rail rotation',basic:'Your shot',sensor:'Sensor',mag:'Magnification (x)',fn:'Aperture (f/)',depth:'Subject depth',ov:'Overlap',crit:'Sharpness',std:'Standard (social, screen)',hi:'High (print, crops)',railT:'Measure depth with the rail',units:'Units (Pro)',inches:'inches',pitch:'Knob travel per turn (optional)',sizes:'You can measure it with the "Measure depth with the rail" tool below.',turnsUse:'Use as depth',helpT:'Instructions',pitchNote:'If you fill it in, the app also tells you how many degrees to turn the knob between shots.',goStart:'Guided shooting mode (Pro)',goShot:'Shot',goTap:'Done, next',goBack:'Back',goExit:'Exit',goOf:'of',goMove:'Now move',goEnd:'Stack complete!',goFirst:'Focus on the nearest point and shoot',magT:'What magnification do I have?',aF:'Focal length (mm)',aM:'Lens max magnification',aE:'Extension tubes (mm)',aD:'Close-up lens',none:'None',use:'Use this magnification',aW:'Or measure: width shown in the photo (mm)',apT:'Best aperture',mp:'Camera megapixels',apNote:'With stacking you don\'t need to stop down: more shots at a sharp aperture beat a few at f/16.',apUse:'Use the sharpest',from:'From',to:'to',atMin:'at minimum focus',sharp:'Sharpest up to',limit:'acceptable up to',approx:'approx.',pro:'Pro feature',unlock:'Unlock',profiles:'My saved gear',empty:'Nothing saved yet.',pname:'E.g. Sony A7 + 90 mm',save:'Save current',table:'Table by magnification',tmag:'Magnification',tneff:'Effective f/',tdof:'Depth/shot',tstep:'Step',tshots:'Shots',unlockAll:'Unlock Pro (one-time payment)',skool:'Join my macro community',unlockT:'Unlock Pro',unlockD:'One-time payment, no ads, no subscription. After buying you will get a license key by email.',buy:'Buy Pro',haveKey:'Already have it? Paste it here:',close:'Close',activate:'Activate',bad:'That license key is not valid.',checking:'Checking…',offline:'No connection. Connect to the internet to activate Pro.',notYet:'Sales open very soon.',ok:'Pro unlocked. Thank you!',diff1:'Diffraction starts to soften detail. Open up a bit if you can.',diff2:'Strong diffraction: the image will look soft. Open the aperture.',soon:'Community coming soon',turn:'turn'}};
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('stk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('stk_'+k,JSON.stringify(v))}catch(e){}}};
 let lang=store.get('lang',(navigator.language||'es').startsWith('es')?'es':'en');
 let last=null,gi=0,lock=null,pro=store.get('pro',false), profs=store.get('profs',[]);
 // guarda el texto español original
 document.querySelectorAll('[data-t]').forEach(e=>T.es[e.dataset.t]=e.textContent);
-T.es.pname='Ej. Sony A7 + 90 mm';Object.assign(T.es,{bad:'Ese código no es válido.',ok:'Pro desbloqueado. ¡Gracias!',diff1:'La difracción empieza a suavizar el detalle. Abre un poco si puedes.',diff2:'Difracción fuerte: la imagen saldrá blanda. Abre el diafragma.',soon:'Comunidad próximamente',turn:'vuelta',goOf:'de',goMove:'Ahora mueve',goEnd:'¡Apilado completo!',goFirst:'Enfoca el punto más cercano y dispara',from:'De',to:'a',atMin:'a mínima distancia',sharp:'Más nítido hasta',limit:'aceptable hasta',approx:'aprox.'});
+T.es.pname='Ej. Sony A7 + 90 mm';Object.assign(T.es,{bad:'Esa clave de licencia no es válida.',checking:'Comprobando…',offline:'Sin conexión. Conéctate a internet para activar Pro.',notYet:'La venta abre muy pronto.',ok:'Pro desbloqueado. ¡Gracias!',diff1:'La difracción empieza a suavizar el detalle. Abre un poco si puedes.',diff2:'Difracción fuerte: la imagen saldrá blanda. Abre el diafragma.',soon:'Comunidad próximamente',turn:'vuelta',goOf:'de',goMove:'Ahora mueve',goEnd:'¡Apilado completo!',goFirst:'Enfoca el punto más cercano y dispara',from:'De',to:'a',atMin:'a mínima distancia',sharp:'Más nítido hasta',limit:'aceptable hasta',approx:'aprox.'});
 const t=k=>T[lang][k]||T.es[k]||k;
 const num=(v,d)=>v.toLocaleString(lang,{maximumFractionDigits:d});
 const U=()=>pro&&$('unit').value=='in'?'in':'mm';
@@ -243,8 +248,11 @@ function applyLang(){
 }
 function applyPro(){['proModes','proProf','proTable','proMag','proAp'].forEach(id=>$(id).classList.toggle('off',!pro));$('proBanner').hidden=pro;$('unit').disabled=!pro;$('unlockMain').hidden=pro;render()}
 
-// Código de desbloqueo comprobado sin servidor: MACRO-XXXX-XXXX donde la suma de caracteres cumple una regla
-function validCode(c){c=c.trim().toUpperCase();if(!/^MACRO-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c))return false;let s=0;for(const ch of c.slice(6))s+=ch.charCodeAt(0);return s%37===11}
+// Licencia de Gumroad: se comprueba una vez con su API (necesita conexión) y Pro queda guardado en el móvil
+async function checkKey(k){
+  const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:GUMROAD_PRODUCT_ID,license_key:k,increment_uses_count:'true'})});
+  const j=await r.json().catch(()=>({}));const pu=j.purchase||{};
+  return !!(j.success&&!pu.refunded&&!pu.chargebacked&&!pu.disputed)}
 
 const l0=store.get('last',null);
 if(l0){$('sensor').value=l0.s;$('mag').value=l0.m;$('fn').value=l0.f;$('depth').value=l0.d;$('ov').value=l0.o;$('crit').value=l0.c;$('pitch').value=l0.p||'';$('unit').value=l0.u||'mm';if(l0.mp)$('mp').value=l0.mp}
@@ -256,7 +264,13 @@ $('profList').addEventListener('click',e=>{const p=e.target.closest('[data-p]'),
   else if(p){const q=profs[+p.dataset.p];$('sensor').value=q.s;$('mag').value=q.m;$('fn').value=q.f;$('crit').value=q.c;$('pitch').value=q.p||'';if(q.mp)$('mp').value=q.mp;render();acc()}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-unlock]')){$('codeMsg').textContent='';$('dlg').showModal()}});
 $('dClose').onclick=()=>$('dlg').close();
-$('dOk').onclick=()=>{if(validCode($('code').value)){pro=true;store.set('pro',true);$('codeMsg').textContent=t('ok');applyPro();setTimeout(()=>$('dlg').close(),900)}else $('codeMsg').textContent=t('bad')};
+$('dOk').onclick=async()=>{const k=$('code').value.trim();if(!k)return;
+  if(!GUMROAD_PRODUCT_ID){$('codeMsg').textContent=t('notYet');return}
+  $('codeMsg').textContent=t('checking');$('dOk').disabled=true;
+  try{if(await checkKey(k)){pro=true;store.set('pro',true);store.set('key',k);$('codeMsg').textContent=t('ok');applyPro();setTimeout(()=>$('dlg').close(),900)}else $('codeMsg').textContent=t('bad')}
+  catch(e){$('codeMsg').textContent=t('offline')}
+  $('dOk').disabled=false};
+{const b=$('buyPro');if(PRO_BUY_URL){b.href=PRO_BUY_URL}else{b.removeAttribute('href');b.style.opacity=.5;b.onclick=()=>{$('codeMsg').textContent=t('notYet')}}}
 
 function goShow(){const n=last.shots;
   if(gi>=n){$('goN').textContent='✓';$('goOf').textContent=t('goEnd');$('goMove').textContent='';$('goTap').hidden=true;return}
