@@ -87,6 +87,7 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
     <div><label for="depth" ><span data-t="depth">Profundidad del sujeto</span> (<span class="uu">mm</span>)</label><input id="depth" type="number" inputmode="decimal" min="0.1" step="0.5" value="10"></div>
     <div><label for="ov" data-t="ov">Solape</label><select id="ov"><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></div>
   </div>
+  <p class="note" data-t="sizes">Orientativo: estambres 2-5 mm · Mycena 5-10 mm · flor pequeña 10-20 mm · flor o seta mediana 20-40 mm.</p>
   <label for="crit" data-t="crit">Nitidez</label>
   <select id="crit"><option value="1" data-t="std">Estándar (redes, pantalla)</option><option value="0.5" data-t="hi">Alta (impresión, recortes)</option></select>
 </section>
@@ -98,6 +99,9 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
   <label for="pitch" ><span data-t="pitch">¿Cuánto avanza tu carril con una vuelta completa de la rueda?</span> (<span class="uu">mm</span>)</label>
   <input id="pitch" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1">
   <p class="note" data-t="pitchNote">Viene en las especificaciones del carril (muchos avanzan 1 mm por vuelta). Con ese dato, la app te dice cuántos grados girar la rueda entre foto y foto.</p>
+  <label for="turns" data-t="turns">Medir la profundidad: vueltas desde el punto más cercano al más lejano</label>
+  <div class="row"><input id="turns" type="number" inputmode="decimal" min="0" step="0.25" placeholder="3,25"><button class="ghost" id="turnsUse" data-t="turnsUse">Usar como profundidad</button></div>
+  <p class="note" id="turnsOut"></p>
   <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
 </section>
 
@@ -142,6 +146,23 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
   <div class="scroll"><table><thead><tr><th data-t="tmag">Aumento</th><th data-t="tneff">f/ efectivo</th><th data-t="tdof">Prof. por foto</th><th data-t="tstep">Paso</th><th data-t="tshots">Fotos</th></tr></thead><tbody id="tbody"></tbody></table></div>
   <div class="veil"><b data-t="pro">Función Pro</b><button class="btn" data-unlock data-t="unlock">Desbloquear</button></div>
 </section>
+<details class="card wide" id="help"><summary style="cursor:pointer;font-weight:700;min-height:28px" data-t="helpT">Instrucciones</summary><div class="hl" lang="es"><h2>Cómo se usa</h2>
+<ol>
+<li><b>Mide tu sujeto.</b> Calcula la distancia entre el punto más cercano y el más lejano que quieres nítido. Con carril, usa la opción de medir por vueltas (Pro).</li>
+<li><b>Rellena tu toma:</b> sensor, aumento, diafragma y profundidad. Si no sabes tu aumento, usa "¿Qué aumento tengo?" (Pro).</li>
+<li><b>Mira el resultado:</b> cuántas fotos hacer y cuánto mover el enfoque entre una y otra.</li>
+<li><b>Dispara:</b> enfoca el punto más cercano, haz la primera foto y avanza el paso indicado hasta llegar al fondo. El modo guiado (Pro) te lleva la cuenta.</li>
+<li><b>Apila</b> las fotos en Helicon Focus, Zerene Stacker o Photoshop.</li>
+</ol>
+<p class="note">Consejos: el solape del 20 % va bien casi siempre; súbelo si hay zonas blandas en el apilado. "Nitidez alta" hace más fotos con un paso más fino, para imprimir o recortar mucho. Si aparece el aviso de difracción, abre el diafragma: es mejor hacer más fotos.</p></div><div class="hl" lang="en" hidden><h2>How to use it</h2>
+<ol>
+<li><b>Measure your subject.</b> Work out the distance between the nearest and farthest points you want sharp. With a rail, use the measure-by-turns option (Pro).</li>
+<li><b>Fill in your shot:</b> sensor, magnification, aperture and depth. If you don't know your magnification, use "What magnification do I have?" (Pro).</li>
+<li><b>Read the result:</b> how many shots to take and how far to move focus between them.</li>
+<li><b>Shoot:</b> focus on the nearest point, take the first shot and move by the step shown until you reach the back. Guided mode (Pro) keeps count for you.</li>
+<li><b>Stack</b> the shots in Helicon Focus, Zerene Stacker or Photoshop.</li>
+</ol>
+<p class="note">Tips: 20% overlap works almost always; raise it if the stack shows soft bands. "High sharpness" uses a finer step for prints or heavy crops. If the diffraction warning shows, open the aperture: more shots are better.</p></div></details>
 </main>
 <footer>
   <p><button class="btn" id="unlockMain" data-unlock data-t="unlockAll">Desbloquear Pro (pago único)</button></p>
@@ -168,14 +189,14 @@ footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-wei
 {
 const SKOOL_URL = ''; // pon aquí el enlace de tu comunidad de Skool
 const SENSORS=[['ff','Full frame',0.03,36,1.5],['apsc','APS-C (Sony, Nikon, Fuji)',0.02,23.5,1.5],['canon','APS-C Canon',0.019,22.3,1.5],['m43','Micro 4/3',0.015,17.3,4/3],['one','1"',0.011,13.2,1.5]];
-const T={es:{},en:{title:'Focus stacking calculator',need:'You need',photos:'shots',step:'Step between shots',dof:'Depth per shot',neff:'Effective aperture',rail:'Rail rotation',basic:'Your shot',sensor:'Sensor',mag:'Magnification (x)',fn:'Aperture (f/)',depth:'Subject depth',ov:'Overlap',crit:'Sharpness',std:'Standard (social, screen)',hi:'High (print, crops)',railT:'Rail and units',units:'Units',inches:'inches',pitch:'How far does your rail move with one full turn of the knob?',pitchNote:'It is in the rail specs (many move 1 mm per turn). With it, the app tells you how many degrees to turn the knob between shots.',goStart:'Guided shooting mode (Pro)',goShot:'Shot',goTap:'Done, next',goBack:'Back',goExit:'Exit',goOf:'of',goMove:'Now move',goEnd:'Stack complete!',goFirst:'Focus on the nearest point and shoot',magT:'What magnification do I have?',aF:'Focal length (mm)',aM:'Lens max magnification',aE:'Extension tubes (mm)',aD:'Close-up lens',none:'None',use:'Use this magnification',aW:'Or measure: width shown in the photo (mm)',apT:'Best aperture',mp:'Camera megapixels',apNote:'With stacking you don\'t need to stop down: more shots at a sharp aperture beat a few at f/16.',apUse:'Use the sharpest',from:'From',to:'to',atMin:'at minimum focus',sharp:'Sharpest up to',limit:'acceptable up to',approx:'approx.',pro:'Pro feature',unlock:'Unlock',profiles:'My saved gear',empty:'Nothing saved yet.',pname:'E.g. Sony A7 + 90 mm',save:'Save current',table:'Table by magnification',tmag:'Magnification',tneff:'Effective f/',tdof:'Depth/shot',tstep:'Step',tshots:'Shots',unlockAll:'Unlock Pro (one-time payment)',skool:'Join my macro community',unlockT:'Unlock Pro',unlockD:'One-time payment, no ads, no subscription. If you already have a code, enter it here.',close:'Close',activate:'Activate',bad:'That code is not valid.',ok:'Pro unlocked. Thank you!',diff1:'Diffraction starts to soften detail. Open up a bit if you can.',diff2:'Strong diffraction: the image will look soft. Open the aperture.',soon:'Community coming soon',turn:'turn'}};
+const T={es:{},en:{title:'Focus stacking calculator',need:'You need',photos:'shots',step:'Step between shots',dof:'Depth per shot',neff:'Effective aperture',rail:'Rail rotation',basic:'Your shot',sensor:'Sensor',mag:'Magnification (x)',fn:'Aperture (f/)',depth:'Subject depth',ov:'Overlap',crit:'Sharpness',std:'Standard (social, screen)',hi:'High (print, crops)',railT:'Rail and units',units:'Units',inches:'inches',pitch:'How far does your rail move with one full turn of the knob?',sizes:'Rough guide: stamens 2-5 mm · Mycena 5-10 mm · small flower 10-20 mm · flower or medium mushroom 20-40 mm.',turns:'Measure depth: turns from nearest to farthest point',turnsUse:'Use as depth',helpT:'Instructions',noPitch:'First enter how far your rail moves per turn.',pitchNote:'It is in the rail specs (many move 1 mm per turn). With it, the app tells you how many degrees to turn the knob between shots.',goStart:'Guided shooting mode (Pro)',goShot:'Shot',goTap:'Done, next',goBack:'Back',goExit:'Exit',goOf:'of',goMove:'Now move',goEnd:'Stack complete!',goFirst:'Focus on the nearest point and shoot',magT:'What magnification do I have?',aF:'Focal length (mm)',aM:'Lens max magnification',aE:'Extension tubes (mm)',aD:'Close-up lens',none:'None',use:'Use this magnification',aW:'Or measure: width shown in the photo (mm)',apT:'Best aperture',mp:'Camera megapixels',apNote:'With stacking you don\'t need to stop down: more shots at a sharp aperture beat a few at f/16.',apUse:'Use the sharpest',from:'From',to:'to',atMin:'at minimum focus',sharp:'Sharpest up to',limit:'acceptable up to',approx:'approx.',pro:'Pro feature',unlock:'Unlock',profiles:'My saved gear',empty:'Nothing saved yet.',pname:'E.g. Sony A7 + 90 mm',save:'Save current',table:'Table by magnification',tmag:'Magnification',tneff:'Effective f/',tdof:'Depth/shot',tstep:'Step',tshots:'Shots',unlockAll:'Unlock Pro (one-time payment)',skool:'Join my macro community',unlockT:'Unlock Pro',unlockD:'One-time payment, no ads, no subscription. If you already have a code, enter it here.',close:'Close',activate:'Activate',bad:'That code is not valid.',ok:'Pro unlocked. Thank you!',diff1:'Diffraction starts to soften detail. Open up a bit if you can.',diff2:'Strong diffraction: the image will look soft. Open the aperture.',soon:'Community coming soon',turn:'turn'}};
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('stk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('stk_'+k,JSON.stringify(v))}catch(e){}}};
 let lang=store.get('lang',(navigator.language||'es').startsWith('es')?'es':'en');
 let last=null,gi=0,lock=null,pro=store.get('pro',false), profs=store.get('profs',[]);
 // guarda el texto español original
 document.querySelectorAll('[data-t]').forEach(e=>T.es[e.dataset.t]=e.textContent);
-T.es.pname='Ej. Sony A7 + 90 mm';Object.assign(T.es,{bad:'Ese código no es válido.',ok:'Pro desbloqueado. ¡Gracias!',diff1:'La difracción empieza a suavizar el detalle. Abre un poco si puedes.',diff2:'Difracción fuerte: la imagen saldrá blanda. Abre el diafragma.',soon:'Comunidad próximamente',turn:'vuelta',goOf:'de',goMove:'Ahora mueve',goEnd:'¡Apilado completo!',goFirst:'Enfoca el punto más cercano y dispara',from:'De',to:'a',atMin:'a mínima distancia',sharp:'Más nítido hasta',limit:'aceptable hasta',approx:'aprox.'});
+T.es.pname='Ej. Sony A7 + 90 mm';Object.assign(T.es,{bad:'Ese código no es válido.',ok:'Pro desbloqueado. ¡Gracias!',diff1:'La difracción empieza a suavizar el detalle. Abre un poco si puedes.',diff2:'Difracción fuerte: la imagen saldrá blanda. Abre el diafragma.',soon:'Comunidad próximamente',turn:'vuelta',noPitch:'Primero indica cuánto avanza tu carril por vuelta.',goOf:'de',goMove:'Ahora mueve',goEnd:'¡Apilado completo!',goFirst:'Enfoca el punto más cercano y dispara',from:'De',to:'a',atMin:'a mínima distancia',sharp:'Más nítido hasta',limit:'aceptable hasta',approx:'aprox.'});
 const t=k=>T[lang][k]||T.es[k]||k;
 const num=(v,d)=>v.toLocaleString(lang,{maximumFractionDigits:d});
 const U=()=>pro&&$('unit').value=='in'?'in':'mm';
@@ -213,6 +234,7 @@ function render(){
   store.set('last',{s:$('sensor').value,m:$('mag').value,f:$('fn').value,d:$('depth').value,o:$('ov').value,c:$('crit').value,p:$('pitch').value,u:$('unit').value,mp:$('mp').value});
 }
 function applyLang(){
+  document.querySelectorAll('.hl').forEach(e=>e.hidden=e.lang!=lang);
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
@@ -258,6 +280,9 @@ function acc(){const f=+$('aF').value||100,m0=+$('aM').value||0,E=+$('aE').value
 $('aUse').onclick=()=>{$('mag').value=+acc().hi.toFixed(2);render();acc()};
 $('aWUse').onclick=()=>{const a=acc();if(a.mag){$('mag').value=+a.mag.toFixed(2);render();acc()}};
 $('apUse').onclick=()=>{$('fn').value=+acc().n1.toFixed(1);render()};
+$('turnsUse').onclick=()=>{const p=+$('pitch').value,n=+$('turns').value;
+  if(!(p>0)){$('turnsOut').textContent=t('noPitch');return}
+  if(n>0){$('depth').value=+(p*n).toFixed(3);$('turnsOut').textContent='= '+num(p*n,3)+' '+(U()=='in'?'in':'mm');render()}};
 applyLang();applyPro();acc();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
