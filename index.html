@@ -162,7 +162,7 @@ dialog::backdrop{background:#000e}
 <script>
 {
 // Datos de contacto: rellenar y se muestran solos
-const CONTACT={email:'mautophoto@gmail.com',instagram:'https://www.instagram.com/mautoiglesiasphoto/',facebook:''};
+const CONTACT={email:'mautophoto@gmail.com',instagram:'https://www.instagram.com/mautoiglesiasphoto/',facebook:'https://www.facebook.com/share/1E7a9VBKjC/'};
 const PHOTOS=[
  {f:'orange-cap',t:''},
  {f:'pink-mushrooms',t:''},
@@ -185,7 +185,7 @@ const ICON={email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const L=[];
 if(CONTACT.email)L.push({k:'email',h:'mailto:'+CONTACT.email,n:'Email',s:CONTACT.email});
 if(CONTACT.instagram)L.push({k:'instagram',h:CONTACT.instagram,n:'Instagram',s:CONTACT.instagram.replace(/^https?:\/\/(www\.)?/,'')});
-if(CONTACT.facebook)L.push({k:'facebook',h:CONTACT.facebook,n:'Facebook',s:CONTACT.facebook.replace(/^https?:\/\/(www\.)?/,'')});
+if(CONTACT.facebook)L.push({k:'facebook',h:CONTACT.facebook,n:'Facebook',s:'Mauto Iglesias Photography'});
 $('links').innerHTML=L.map(l=>`<a href="${esc(l.h)}" target="_blank" rel="noopener">${ICON[l.k]}<span>${l.n}<small>${esc(l.s)}</small></span></a>`).join('');
 if(!L.length){$('contacto').hidden=true;document.querySelectorAll('a[href="#contacto"]').forEach(a=>a.hidden=true)}
 const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[l]);
