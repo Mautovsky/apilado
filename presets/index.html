@@ -264,23 +264,23 @@ const PACKS=[
  {id:'setas',url:'',price:9.99,img:'orange-cap-s.jpg',pos:'50% 30%',
   es:['Setas y Bosque','Para setas y musgos en el bosque: del dorado otoñal al azul frío.'],
   en:['Mushrooms & Forest','For mushrooms and mosses in the forest: from autumn gold to cool blue.'],
-  list:['Firma Bosque','Otoño Dorado','Bosque Frío','Película Analógica','Oscuro Dramático']},
+  list:['Firma Bosque','Bosque Esmeralda','Otoño Dorado','Bosque Frío','Luminoso Aéreo','Oscuro Dramático','Película Analógica']},
  {id:'flores',url:'',price:9.99,img:'alien-flower-s.jpg',pos:'50% 30%',
   es:['Flores y Botánica','Colores limpios y pétalos con volumen, del pastel al color intenso.'],
   en:['Flowers & Botany','Clean colours and petals with depth, from pastel to vivid.'],
-  list:['Firma Botánica','Rosa y Malva','Esmeralda','Pastel Suave','Flor en la Oscuridad']},
+  list:['Firma Botánica','Pastel Suave','Color Vivo','Rosa y Malva','Verde Oliva','Detalle y Textura','Flor en la Oscuridad']},
  {id:'estudio',url:'',price:9.99,img:'pink-mushrooms-s.jpg',pos:'50% 38%',
   es:['Luz de Estudio LED','Para fotos con luces LED o flash: corrige el color y da un toque de cine.'],
   en:['LED Studio Light','For photos with LED lights or flash: fixes colour and adds a cinematic touch.'],
-  list:['LED Neutro','Contraluz Dorado','Cine Turquesa y Naranja','Neón Violeta','Fondo Negro']},
+  list:['LED Limpio','Contraluz Dorado','Luz de Luna','Neón Violeta','Cine Turquesa y Naranja','Fondo Negro','Corrección LED 5600K']},
  {id:'bn',url:'',price:9.99,img:'first-drops-s.jpg',pos:'50% 40%',gray:true,
   es:['Blanco y Negro','Blanco y negro con textura y carácter, también en clave alta.'],
   en:['Black & White','Black and white with texture and character, including high key.'],
-  list:['B&N Dramático','B&N Clave Alta','B&N Suave con Grano','Sepia Herbario']},
+  list:['B&N Contraste','B&N Clave Alta','B&N Analógico','Sepia Herbario']},
  {id:'herramientas',url:'',price:9.99,img:'alien-flower-s.jpg',pos:'50% 70%',
   es:['Herramientas','Ajustes que se suman a cualquier preset: realzar el sujeto, aclarar u oscurecer el fondo, viñeta, ruido y enfoque.'],
   en:['Tools','Adjustments that stack on any preset: lift the subject, brighten or darken the background, vignette, noise and sharpening.'],
-  list:['Realzar Sujeto','Aclarar Fondo','Oscurecer Fondo','Reducir Ruido','Enfoque Macro']}
+  list:['Realzar Sujeto','Oscurecer Fondo','Aclarar Fondo','Suavizar Fondo (bokeh)','Bordes Oscuros','Brillo Central','Ruido ISO Alto','Enfoque Macro','Luces Doradas','Apagar Verdes']}
 ];
 /* Antes y después: añade fotos a img/presets/ y escríbelas aquí. Vacío = la sección no se muestra.
    Ejemplo: {name:'Firma Bosque',before:'../img/presets/seta-antes.jpg',after:'../img/presets/seta-despues.jpg'} */
@@ -298,7 +298,7 @@ function render(l){
   $('bundlePrice').innerHTML=BUNDLE.price?eur(BUNDLE.price)+(sum>BUNDLE.price?`<s>${eur(sum)}</s>`:''):'';
   $('bundleBuy').innerHTML=buyBtn(BUNDLE.url,l,'solid');
   $('packList').innerHTML=PACKS.map(p=>`<article class="pack" id="${p.id}"><div class="ph"><img src="../img/${p.img}" alt="" loading="lazy" style="object-position:${p.pos}${p.gray?';filter:grayscale(1) contrast(1.1)':''}"></div>
-  <div class="bx"><span class="pill">${p.list.length}+ presets</span><h3>${esc(p[l][0])}</h3><p>${esc(p[l][1])}</p>
+  <div class="bx"><span class="pill">${p.list.length} presets</span><h3>${esc(p[l][0])}</h3><p>${esc(p[l][1])}</p>
   <ul>${p.list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <div class="foot"><span class="pr">${p.price?eur(p.price):''}</span>${buyBtn(p.url,l)}</div></div></article>`).join('');
 }
