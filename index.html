@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mauto Iglesias · Fotografía macro de botánica y micología</title>
+<title>Mauto Iglesias · Fotografía macro</title>
 <meta name="description" content="Mauto Iglesias, fotógrafo de macro de setas, flores y musgos. Galería, la app StackStep, presets de Lightroom y comunidad.">
 <meta property="og:title" content="Mauto Iglesias Photography">
-<meta property="og:description" content="Fotografía macro de botánica y micología">
+<meta property="og:description" content="Fotografía macro">
 <meta property="og:image" content="https://mautoiglesias.com/img/orange-cap.jpg">
 <meta name="theme-color" content="#0b0f0c">
 <link rel="icon" href="favicon.svg">
@@ -126,12 +126,14 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
   <div class="sl on"><img src="img/orange-cap.jpg" alt="" style="object-position:50% 30%" fetchpriority="high"></div>
   <div class="sl"><img src="img/alien-flower.jpg" alt="" style="object-position:50% 30%" loading="lazy"></div>
   <div class="sl"><img src="img/pink-mushrooms.jpg" alt="" style="object-position:50% 38%" loading="lazy"></div>
+  <div class="sl"><img src="img/lamparas-de-outono.jpg" alt="" style="object-position:50% 30%" loading="lazy"></div>
+  <div class="sl"><img src="img/trioloxia.jpg" alt="" style="object-position:50% 35%" loading="lazy"></div>
   <div class="tx">
-    <div class="eyebrow" data-es="Fotografía macro · Botánica y micología" data-en="Macro photography · Botany and fungi">Fotografía macro · Botánica y micología</div>
+    <div class="eyebrow" data-es="Fotografía macro" data-en="Macro photography">Fotografía macro</div>
     <h1>Mauto Iglesias</h1>
     <a class="btn" href="#galeria" data-es="Ver la galería" data-en="View the gallery">Ver la galería</a>
   </div>
-  <div class="dots" id="dots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button></div>
+  <div class="dots" id="dots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button><button aria-label="4"></button><button aria-label="5"></button></div>
 </div>
 
 <section id="galeria" class="on-dark">
@@ -186,7 +188,7 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
   <div class="tx">
     <div class="eyebrow" data-es="Comunidad · Próximamente" data-en="Community · Coming soon">Comunidad · Próximamente</div>
     <h2 data-es="Crece en macro conmigo" data-en="Grow in macro with me">Crece en macro conmigo</h2>
-    <p data-es="Formación paso a paso de macro de botánica y micología, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos cada mes." data-en="Step-by-step training in botanical and fungi macro, editing, growing on social media and working with brands. With monthly challenges and contests.">Formación paso a paso de macro de botánica y micología, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos cada mes.</p>
+    <p data-es="Formación paso a paso de fotografía macro, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos cada mes." data-en="Step-by-step training in macro photography, editing, growing on social media and working with brands. With monthly challenges and contests.">Formación paso a paso de fotografía macro, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos cada mes.</p>
   </div>
 </div>
 
@@ -239,10 +241,26 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
 {
 const CONTACT={email:'mautophoto@gmail.com',instagram:'https://www.instagram.com/mautoiglesiasphoto/',facebook:'https://www.facebook.com/share/1E7a9VBKjC/'};
 const PHOTOS=[
+ {f:'lamparas-de-outono',t:'Lámparas de Outono'},
  {f:'orange-cap',t:''},
+ {f:'the-wait',t:'The Wait'},
+ {f:'trioloxia',t:'Trioloxía'},
  {f:'alien-flower',t:'Alien Flower'},
- {f:'pink-mushrooms',t:''},
- {f:'first-drops',t:'First Drops'}];
+ {f:'en-familia',t:'En familia'},
+ {f:'helecho',t:''},
+ {f:'proteccion',t:'Protección'},
+ {f:'estambre-bn',t:''},
+ {f:'mycena',t:''},
+ {f:'flor-roja',t:''},
+ {f:'brote-blanco',t:''},
+ {f:'seta-negra',t:''},
+ {f:'gotas',t:''},
+ {f:'musgo-dorado',t:''},
+ {f:'first-drops',t:'First Drops'},
+ {f:'flor-plumosa',t:''},
+ {f:'brote',t:''},
+ {f:'flor-seca',t:''},
+ {f:'flor-bn',t:''}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON={email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>',
