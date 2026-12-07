@@ -113,7 +113,7 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
   <a class="mark" href="#"><b>Mauto Iglesias</b><small>Photography</small></a>
   <button id="menuB" aria-label="Menú"><span></span><span></span><span></span></button>
   <nav id="nav"><button id="menuX" aria-label="Cerrar">×</button><ul>
-    <li><a href="#galeria" data-es="Galería" data-en="Gallery">Galería</a></li>
+    <li><a href="galeria/" data-es="Galería" data-en="Gallery">Galería</a></li>
     <li><a href="#tienda" data-es="Tienda" data-en="Shop">Tienda</a></li>
     <li><a href="presets/">Presets</a></li>
     <li><a href="#comunidad" data-es="Comunidad" data-en="Community">Comunidad</a></li>
@@ -131,19 +131,16 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
   <div class="tx">
     <div class="eyebrow" data-es="Fotografía macro" data-en="Macro photography">Fotografía macro</div>
     <h1>Mauto Iglesias</h1>
-    <a class="btn" href="#galeria" data-es="Ver la galería" data-en="View the gallery">Ver la galería</a>
+    <a class="btn" href="galeria/" data-es="Ver la galería" data-en="View the gallery">Ver la galería</a>
   </div>
   <div class="dots" id="dots"><button class="on" aria-label="1"></button><button aria-label="2"></button><button aria-label="3"></button><button aria-label="4"></button><button aria-label="5"></button></div>
 </div>
 
 <section id="galeria" class="on-dark">
-  <div class="in">
-    <div class="head">
-      <div class="eyebrow">Portfolio</div>
-      <h2 data-es="Galería" data-en="Gallery">Galería</h2>
-      <p class="lead" data-es="Un bosque entero cabe en unos milímetros. Cada imagen es un apilado de decenas de fotos, iluminado a mano." data-en="A whole forest fits in a few millimetres. Each image is a stack of dozens of shots, lit by hand.">Un bosque entero cabe en unos milímetros. Cada imagen es un apilado de decenas de fotos, iluminado a mano.</p>
-    </div>
-    <div class="gal" id="gal"></div>
+  <div class="head" style="margin-bottom:0">
+    <div class="eyebrow">Portfolio</div>
+    <h2 data-es="Galería" data-en="Gallery">Galería</h2>
+    <a class="btn" href="galeria/" data-es="Entrar a la galería" data-en="Enter the gallery">Entrar a la galería</a>
   </div>
 </section>
 
@@ -197,9 +194,9 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
     <div class="ph"><img src="img/orange-cap-s.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div>
     <div>
       <div class="eyebrow" data-es="Sobre mí" data-en="About">Sobre mí</div>
-      <h2 data-es="Hola, soy Mauto" data-en="Hi, I'm Mauto">Hola, soy Mauto</h2>
+      <h2 data-es="Soy Adrián Iglesias (Mauto)" data-en="I'm Adrián Iglesias (Mauto)">Soy Adrián Iglesias (Mauto)</h2>
       <p data-es="Fotografío lo pequeño del bosque: setas, flores, musgos y brotes que casi nadie se para a mirar. Trabajo con enfoque manual, apilado de enfoque e iluminación artificial para sacar texturas y colores que a simple vista no se ven." data-en="I photograph the small things of the forest: mushrooms, flowers, mosses and sprouts that hardly anyone stops to look at. I work with manual focus, focus stacking and artificial light to reveal textures and colours you can't see with the naked eye.">Fotografío lo pequeño del bosque: setas, flores, musgos y brotes que casi nadie se para a mirar. Trabajo con enfoque manual, apilado de enfoque e iluminación artificial para sacar texturas y colores que a simple vista no se ven.</p>
-      <p data-es="Comparto mi trabajo con una comunidad de miles de personas en redes y colaboro con marcas de fotografía." data-en="I share my work with a community of thousands on social media and collaborate with photography brands.">Comparto mi trabajo con una comunidad de miles de personas en redes y colaboro con marcas de fotografía.</p>
+      <p data-es="Comparto mi trabajo con una comunidad de miles de personas en redes y colaboro con marcas como SmallRig, AstrHori y Freewell." data-en="I share my work with a community of thousands on social media and collaborate with brands such as SmallRig, AstrHori and Freewell.">Comparto mi trabajo con una comunidad de miles de personas en redes y colaboro con marcas como SmallRig, AstrHori y Freewell.</p>
       <div class="stats">
         <div><b>20k+</b><span data-es="Seguidores" data-en="Followers">Seguidores</span></div>
         <div><b>100%</b><span data-es="Enfoque manual" data-en="Manual focus">Enfoque manual</span></div>
@@ -221,7 +218,7 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
   <div class="in">
     <a class="mark" href="#"><b>Mauto Iglesias</b><small>Photography</small></a>
     <ul>
-      <li><a href="#galeria" data-es="Galería" data-en="Gallery">Galería</a></li>
+      <li><a href="galeria/" data-es="Galería" data-en="Gallery">Galería</a></li>
       <li><a href="#tienda" data-es="Tienda" data-en="Shop">Tienda</a></li>
       <li><a href="stackstep/">StackStep</a></li>
       <li><a href="presets/">Presets</a></li>
@@ -234,48 +231,15 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
   <div class="copy">© <span id="y"></span> Mauto Iglesias · <span data-es="Todas las imágenes tienen derechos reservados" data-en="All images are copyrighted">Todas las imágenes tienen derechos reservados</span></div>
 </footer>
 
-<dialog id="lb"><div class="lb"><img id="lbI" alt=""></div><div id="lbC"></div>
-<button class="lbb" id="lbX" aria-label="Cerrar">×</button><button class="lbb" id="lbP" aria-label="Anterior">‹</button><button class="lbb" id="lbN" aria-label="Siguiente">›</button></dialog>
 
 <script>
 {
 const CONTACT={email:'mautophoto@gmail.com',instagram:'https://www.instagram.com/mautoiglesiasphoto/',facebook:'https://www.facebook.com/share/1E7a9VBKjC/'};
-const PHOTOS=[
- {f:'lamparas-de-outono',t:''},
- {f:'orange-cap',t:''},
- {f:'the-wait',t:''},
- {f:'trioloxia',t:''},
- {f:'alien-flower',t:''},
- {f:'en-familia',t:''},
- {f:'helecho',t:''},
- {f:'proteccion',t:''},
- {f:'estambre-bn',t:''},
- {f:'mycena',t:''},
- {f:'flor-roja',t:''},
- {f:'brote-blanco',t:''},
- {f:'pink-mushrooms',t:''},
- {f:'seta-negra',t:''},
- {f:'gotas',t:''},
- {f:'musgo-dorado',t:''},
- {f:'first-drops',t:''},
- {f:'flor-plumosa',t:''},
- {f:'brote',t:''},
- {f:'flor-seca',t:''},
- {f:'flor-bn',t:''}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON={email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg>',
  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
  facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>'};
-$('gal').innerHTML=PHOTOS.map((p,i)=>`<button data-i="${i}" aria-label="${esc(p.t||'Foto '+(i+1))}"><img src="img/${p.f}-s.jpg" alt="${esc(p.t)}" loading="lazy" width="700" height="1050">${p.t?`<span>${esc(p.t)}</span>`:''}</button>`).join('');
-let cur=0;const lb=$('lb');
-const show=i=>{cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];$('lbI').src='img/'+p.f+'.jpg';$('lbI').alt=p.t;$('lbC').textContent=(p.t?p.t+' · ':'')+'© Mauto Iglesias'};
-$('gal').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;show(+b.dataset.i);lb.showModal()});
-$('lbX').onclick=()=>lb.close();$('lbP').onclick=()=>show(cur-1);$('lbN').onclick=()=>show(cur+1);
-lb.addEventListener('click',e=>{if(e.target.classList.contains('lb'))lb.close()});
-lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
-let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
 const sl=[...document.querySelectorAll('.hero .sl')],db=[...$('dots').children];let hs=0,tm=0;
 const go=i=>{hs=(i+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k==hs));db.forEach((d,k)=>d.classList.toggle('on',k==hs))};
 const auto=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>go(hs+1),6000)};
