@@ -3,111 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mauto Iglesias Photo</title>
-<meta name="description" content="Fotografía macro de botánica y micología. Herramientas y presets para fotógrafos de macro.">
-<meta name="theme-color" content="#0e1a13">
+<title>Mauto Iglesias Photo · Macro de botánica y micología</title>
+<meta name="description" content="Fotografía macro de setas, flores y musgos. Galería, herramientas y presets para fotógrafos de macro.">
+<meta property="og:title" content="Mauto Iglesias Photo">
+<meta property="og:image" content="https://mautoiglesias.com/img/orange-cap.jpg">
+<meta name="theme-color" content="#0b120d">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1a13;--card:#16261c;--ink:#e9efe9;--mute:#9db1a4;--moss:#7fc29b;--line:#25392c;--acc:#e0592a}
+:root{--bg:#0b120d;--card:#131d16;--ink:#ecf1ec;--mute:#a3b4a8;--line:#243329;--acc:#e8a33a;--moss:#8fd0a7}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px max(5vw,16px);max-width:1100px;margin:auto}
-header b{font-size:18px;letter-spacing:.2px}
-nav{display:flex;gap:6px;flex-wrap:wrap}nav a,nav button{text-decoration:none;color:var(--mute);font:inherit;font-size:15px;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
-nav a:hover,nav button:hover{color:var(--ink)}nav button.on{color:var(--ink);font-weight:600}
-.hero{max-width:1100px;margin:auto;padding:clamp(40px,9vw,110px) max(5vw,16px) clamp(40px,7vw,90px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
-h1{font-size:clamp(38px,6vw,64px);line-height:1.04;margin:0 0 16px;font-weight:800;text-wrap:balance}
-.lead{font-size:19px;color:var(--mute);max-width:34em;margin:0 0 28px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
-.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);margin-left:8px}
-.pic{aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
-section.band{max-width:1100px;margin:auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
-h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px}
-.sub{color:var(--mute);margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.card h3{margin:0;font-size:22px}.card p{margin:0;color:var(--mute)}
-.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#7fc29b22;color:var(--moss)}
+a{color:inherit}img{display:block;max-width:100%}
+header{position:sticky;top:0;z-index:5;background:#0b120dd9;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff10}
+.bar{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px)}
+.logo{font-weight:800;letter-spacing:.3px;text-decoration:none;white-space:nowrap}
+nav{display:flex;align-items:center;gap:2px;overflow-x:auto}
+nav a,nav button{flex:none;text-decoration:none;color:var(--mute);font:inherit;font-size:15px;background:none;border:0;padding:10px;min-height:44px;cursor:pointer;border-radius:8px}
+nav a:hover,nav button:hover,nav button.on{color:var(--ink)}nav button.on{font-weight:700}
+@media(max-width:700px){.logo{font-size:15px}nav a,nav button{padding:10px 7px;font-size:14px}}
+.hero{position:relative;min-height:min(92vh,900px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;max-width:1240px;margin:auto;gap:24px;padding:24px max(4vw,16px)}
+.hero h1{font-size:clamp(44px,7vw,92px);line-height:.98;margin:0 0 18px;font-weight:800;letter-spacing:-1px}
+.hero h1 span{display:block;color:var(--mute);font-weight:500;font-size:.38em;letter-spacing:0;margin-top:14px}
+.hero p{font-size:19px;color:var(--mute);max-width:30em;margin:0 0 28px}
+.hero figure{margin:0;justify-self:end;height:min(84vh,820px);aspect-ratio:2/3;max-width:100%;border-radius:4px;overflow:hidden;box-shadow:0 40px 80px #000a}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:0}.hero figure{order:-1;justify-self:stretch;height:auto;aspect-ratio:4/5;margin:0 calc(-1*max(4vw,16px));border-radius:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:#1a1205;font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1px solid #ffffff30;margin-left:8px}
+section{max-width:1240px;margin:auto;padding:clamp(48px,8vw,110px) max(4vw,16px)}
+h2{font-size:clamp(32px,4.5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 36px;max-width:40em}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.gal button{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-in;aspect-ratio:2/3;border-radius:4px;overflow:hidden;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal button:hover img{transform:scale(1.03)}
+.gal span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(#0000,#000b);font-size:15px;text-align:left;opacity:0;transition:opacity .3s}
+.gal button:hover span,.gal button:focus-visible span{opacity:1}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:16/10;overflow:hidden}.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod .tx{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod h3{margin:0;font-size:24px}.prod p{margin:0;color:var(--mute)}
+.prod ul{margin:0;padding-left:18px;color:var(--mute)}
+.prod .btn{margin-top:auto;align-self:flex-start}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#8fd0a722;color:var(--moss)}
 .tag.soon{background:#ffffff12;color:var(--mute)}
-.card .btn{margin-top:auto;align-self:flex-start}
-.card ul{margin:0;padding-left:18px;color:var(--mute)}
+.comm{position:relative;border-radius:22px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;padding:0;max-width:1240px}
+.comm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.comm::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b120df2 0%,#0b120dcc 45%,#0b120d33 100%)}
+.comm .in{position:relative;z-index:1;padding:clamp(28px,5vw,64px);max-width:620px}
+.comm p{color:#cfdad2}
+.wrap{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:800px){.contact{grid-template-columns:minmax(0,1fr)}}
+.links{display:grid;gap:12px}
+.links a{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;min-height:60px}
+.links a:hover{border-color:#ffffff40}.links small{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.links svg{flex:none;width:26px;height:26px}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center;padding:28px 16px 40px}
+dialog{border:0;padding:0;background:#000e;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+dialog::backdrop{background:#000e}
+.lb{height:100%;display:flex;align-items:center;justify-content:center;padding:56px 12px}
+.lb img{max-height:100%;max-width:100%;object-fit:contain}
+.lbb{position:absolute;background:#ffffff14;border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:24px;cursor:pointer}
+.lbb:hover{background:#ffffff30}#lbX{top:12px;right:12px}#lbP{left:12px;top:50%}#lbN{right:12px;top:50%}
+#lbC{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:15px;color:#ddd}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gal img{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <b>Mauto Iglesias Photo</b>
-  <nav><a href="#tienda" data-es="Tienda" data-en="Shop">Tienda</a><a href="#comunidad" data-es="Comunidad" data-en="Community">Comunidad</a><button id="les">ES</button><button id="len">EN</button></nav>
-</header>
+<header><div class="bar">
+  <a class="logo" href="#">Mauto Iglesias Photo</a>
+  <nav>
+    <a class="navl" href="#galeria" data-es="Galería" data-en="Gallery">Galería</a>
+    <a class="navl" href="#tienda" data-es="Tienda" data-en="Shop">Tienda</a>
+    <a class="navl" href="#comunidad" data-es="Comunidad" data-en="Community">Comunidad</a>
+    <a class="navl" href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+    <button id="les">ES</button><button id="len">EN</button>
+  </nav>
+</div></header>
 
-<section class="hero">
+<div class="hero">
   <div>
-    <h1 data-es="Macro de setas, flores y musgos" data-en="Macro of mushrooms, flowers and mosses">Macro de setas, flores y musgos</h1>
-    <p class="lead" data-es="Fotografío el bosque a escala milimétrica, con enfoque manual y apilado. Aquí comparto las herramientas que uso para conseguirlo." data-en="I photograph the forest at millimetre scale, with manual focus and stacking. Here I share the tools I use to get there.">Fotografío el bosque a escala milimétrica, con enfoque manual y apilado. Aquí comparto las herramientas que uso para conseguirlo.</p>
-    <a class="btn" href="stackstep/" data-es="Probar StackStep gratis" data-en="Try StackStep free">Probar StackStep gratis</a><a class="btn ghost" href="#tienda" data-es="Ver tienda" data-en="See shop">Ver tienda</a>
+    <h1>Mauto Iglesias<span data-es="Fotografía macro de botánica y micología" data-en="Botanical and fungi macro photography">Fotografía macro de botánica y micología</span></h1>
+    <p data-es="Setas, flores y musgos a escala milimétrica, con enfoque manual y apilado. Aquí comparto mis fotos y las herramientas que uso para conseguirlas." data-en="Mushrooms, flowers and mosses at millimetre scale, with manual focus and stacking. Here I share my photos and the tools I use to make them.">Setas, flores y musgos a escala milimétrica, con enfoque manual y apilado. Aquí comparto mis fotos y las herramientas que uso para conseguirlas.</p>
+    <a class="btn" href="#galeria" data-es="Ver galería" data-en="View gallery">Ver galería</a><a class="btn ghost" href="#tienda" data-es="Tienda" data-en="Shop">Tienda</a>
   </div>
-  <svg class="pic" viewBox="0 0 400 400" aria-hidden="true">
-    <defs>
-      <radialGradient id="glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#7fc29b" stop-opacity=".22"/><stop offset="1" stop-color="#7fc29b" stop-opacity="0"/></radialGradient>
-      <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9935a"/><stop offset="1" stop-color="#8a4f22"/></linearGradient>
-      <linearGradient id="stem" x1="0" x2="1"><stop offset="0" stop-color="#f3ebdc"/><stop offset="1" stop-color="#c9bba3"/></linearGradient>
-    </defs>
-    <circle cx="200" cy="190" r="190" fill="url(#glow)"/>
-    <ellipse cx="200" cy="330" rx="150" ry="16" fill="#25392c"/>
-    <path d="M186 170 C183 230 178 280 172 326 L228 326 C222 280 217 230 214 170Z" fill="url(#stem)"/>
-    <path d="M86 182 C94 104 150 62 200 62 C250 62 306 104 314 182 C262 168 138 168 86 182Z" fill="url(#cap)"/>
-    <path d="M112 162 C150 152 250 152 288 162" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <g stroke="#e0592a" stroke-width="1.4" opacity=".8">
-      <line x1="40" x2="360" y1="70" y2="70"/><line x1="40" x2="360" y1="110" y2="110"/><line x1="40" x2="360" y1="150" y2="150"/><line x1="40" x2="360" y1="190" y2="190"/><line x1="40" x2="360" y1="230" y2="230"/><line x1="40" x2="360" y1="270" y2="270"/><line x1="40" x2="360" y1="310" y2="310"/>
-    </g>
-  </svg>
+  <figure><img src="img/orange-cap.jpg" alt="Seta naranja con el sombrero punteado, a contraluz sobre fondo verde" fetchpriority="high"></figure>
+</div>
+
+<section id="galeria">
+  <h2 data-es="Galería" data-en="Gallery">Galería</h2>
+  <p class="sub" data-es="Cada imagen es un apilado de decenas de fotos, iluminado a mano en el bosque." data-en="Each image is a stack of dozens of shots, lit by hand in the forest.">Cada imagen es un apilado de decenas de fotos, iluminado a mano en el bosque.</p>
+  <div class="gal" id="gal"></div>
 </section>
 
-<section class="band" id="tienda">
+<section id="tienda">
   <h2 data-es="Tienda" data-en="Shop">Tienda</h2>
   <p class="sub" data-es="Herramientas hechas por un fotógrafo de macro, para fotógrafos de macro." data-en="Tools made by a macro photographer, for macro photographers.">Herramientas hechas por un fotógrafo de macro, para fotógrafos de macro.</p>
-  <div class="grid">
-    <article class="card">
-      <span class="tag" data-es="App · gratis con Pro opcional" data-en="App · free with optional Pro">App · gratis con Pro opcional</span>
-      <h3>StackStep</h3>
-      <p data-es="La calculadora de apilado para quien enfoca a mano o con carril manual. Te dice cuántas fotos hacer y cuánto mover el enfoque." data-en="The focus stacking calculator for manual focus and manual rails. It tells you how many shots to take and how far to move focus.">La calculadora de apilado para quien enfoca a mano o con carril manual. Te dice cuántas fotos hacer y cuánto mover el enfoque.</p>
-      <ul>
-        <li data-es="Modo disparo guiado, foto a foto" data-en="Guided shooting mode, shot by shot">Modo disparo guiado, foto a foto</li>
-        <li data-es="Medida con carril, aumento con tubos y Raynox" data-en="Rail measuring, magnification with tubes and Raynox">Medida con carril, aumento con tubos y Raynox</li>
-        <li data-es="Funciona sin conexión, en Android y iPhone" data-en="Works offline, on Android and iPhone">Funciona sin conexión, en Android y iPhone</li>
-      </ul>
-      <a class="btn" href="stackstep/" data-es="Abrir la app" data-en="Open the app">Abrir la app</a>
+  <div class="shop">
+    <article class="prod">
+      <div class="ph"><img src="img/alien-flower-s.jpg" alt="" loading="lazy" style="object-position:50% 30%"></div>
+      <div class="tx">
+        <span class="tag" data-es="App · gratis con Pro opcional" data-en="App · free with optional Pro">App · gratis con Pro opcional</span>
+        <h3>StackStep</h3>
+        <p data-es="La calculadora de apilado para quien enfoca a mano o con carril manual: cuántas fotos hacer y cuánto mover el enfoque." data-en="The focus stacking calculator for manual focus and manual rails: how many shots to take and how far to move focus.">La calculadora de apilado para quien enfoca a mano o con carril manual: cuántas fotos hacer y cuánto mover el enfoque.</p>
+        <ul>
+          <li data-es="Modo disparo guiado, foto a foto" data-en="Guided shooting mode, shot by shot">Modo disparo guiado, foto a foto</li>
+          <li data-es="Medida con carril, aumento con tubos y Raynox" data-en="Rail measuring, magnification with tubes and Raynox">Medida con carril, aumento con tubos y Raynox</li>
+          <li data-es="Funciona sin conexión, en Android y iPhone" data-en="Works offline, on Android and iPhone">Funciona sin conexión, en Android y iPhone</li>
+        </ul>
+        <a class="btn" href="stackstep/" data-es="Abrir la app" data-en="Open the app">Abrir la app</a>
+      </div>
     </article>
-    <article class="card">
+    <article class="prod">
+      <div class="ph"><img src="img/pink-mushrooms-s.jpg" alt="" loading="lazy" style="object-position:50% 28%"></div>
+      <div class="tx">
+        <span class="tag soon" data-es="Próximamente" data-en="Coming soon">Próximamente</span>
+        <h3 data-es="Presets de Lightroom" data-en="Lightroom presets">Presets de Lightroom</h3>
+        <p data-es="Mis ajustes de revelado para macro de setas, flores y musgos, en packs listos para importar." data-en="My editing looks for mushroom, flower and moss macro, in packs ready to import.">Mis ajustes de revelado para macro de setas, flores y musgos, en packs listos para importar.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="comunidad" style="padding-top:0">
+  <div class="comm">
+    <img src="img/first-drops.jpg" alt="" loading="lazy">
+    <div class="in">
       <span class="tag soon" data-es="Próximamente" data-en="Coming soon">Próximamente</span>
-      <h3 data-es="Presets de Lightroom" data-en="Lightroom presets">Presets de Lightroom</h3>
-      <p data-es="Mis ajustes de revelado para macro de setas, flores y musgos, en packs listos para importar." data-en="My editing looks for macro of mushrooms, flowers and mosses, in packs ready to import.">Mis ajustes de revelado para macro de setas, flores y musgos, en packs listos para importar.</p>
-    </article>
+      <h2 style="margin-top:12px" data-es="Crece en macro conmigo" data-en="Grow in macro with me">Crece en macro conmigo</h2>
+      <p data-es="Una comunidad con formación paso a paso: macro de botánica y micología, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos." data-en="A community with step-by-step training: botanical and fungi macro, editing, growing on social media and working with brands. With challenges and contests.">Una comunidad con formación paso a paso: macro de botánica y micología, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos.</p>
+    </div>
   </div>
 </section>
 
-<section class="band" id="comunidad">
-  <div class="card">
-    <span class="tag soon" data-es="Próximamente" data-en="Coming soon">Próximamente</span>
-    <h2 data-es="Comunidad de macro" data-en="Macro community">Comunidad de macro</h2>
-    <p data-es="Formación paso a paso de macro de botánica y micología, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos." data-en="Step-by-step training in botanical and fungi macro, editing, growing on social media and working with brands. With challenges and contests.">Formación paso a paso de macro de botánica y micología, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos.</p>
+<section id="contacto">
+  <div class="contact">
+    <div>
+      <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
+      <p class="sub" data-es="Colaboraciones con marcas, encargos, licencias de imágenes o cualquier duda. Escríbeme o sígueme en redes." data-en="Brand collaborations, commissions, image licensing or any question. Write to me or follow me on social media.">Colaboraciones con marcas, encargos, licencias de imágenes o cualquier duda. Escríbeme o sígueme en redes.</p>
+    </div>
+    <div class="links" id="links"></div>
   </div>
 </section>
 
-<footer>© <span id="y"></span> Mauto Iglesias Photo</footer>
+<footer>© <span id="y"></span> Mauto Iglesias Photo · <span data-es="Todas las imágenes tienen derechos reservados." data-en="All images are copyrighted.">Todas las imágenes tienen derechos reservados.</span></footer>
+
+<dialog id="lb"><div class="lb"><img id="lbI" alt=""></div><div id="lbC"></div>
+<button class="lbb" id="lbX" aria-label="Cerrar">×</button><button class="lbb" id="lbP" aria-label="Anterior">‹</button><button class="lbb" id="lbN" aria-label="Siguiente">›</button></dialog>
 
 <script>
 {
+// Datos de contacto: rellenar y se muestran solos
+const CONTACT={email:'',instagram:'',facebook:''};
+const PHOTOS=[
+ {f:'orange-cap',t:''},
+ {f:'pink-mushrooms',t:''},
+ {f:'alien-flower',t:'Alien Flower'},
+ {f:'first-drops',t:'First Drops'}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('gal').innerHTML=PHOTOS.map((p,i)=>`<button data-i="${i}" aria-label="${esc(p.t||'Foto '+(i+1))}"><img src="img/${p.f}-s.jpg" alt="${esc(p.t)}" loading="lazy" width="700" height="1050">${p.t?`<span>${esc(p.t)}</span>`:''}</button>`).join('');
+let cur=0;const lb=$('lb');
+const show=i=>{cur=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[cur];$('lbI').src='img/'+p.f+'.jpg';$('lbI').alt=p.t;$('lbC').textContent=p.t?p.t+' · © Mauto Iglesias':'© Mauto Iglesias'};
+$('gal').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;show(+b.dataset.i);lb.showModal()});
+$('lbX').onclick=()=>lb.close();$('lbP').onclick=()=>show(cur-1);$('lbN').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target.classList.contains('lb'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+const ICON={email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+ facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>'};
+const L=[];
+if(CONTACT.email)L.push({k:'email',h:'mailto:'+CONTACT.email,n:'Email',s:CONTACT.email});
+if(CONTACT.instagram)L.push({k:'instagram',h:CONTACT.instagram,n:'Instagram',s:CONTACT.instagram.replace(/^https?:\/\/(www\.)?/,'')});
+if(CONTACT.facebook)L.push({k:'facebook',h:CONTACT.facebook,n:'Facebook',s:CONTACT.facebook.replace(/^https?:\/\/(www\.)?/,'')});
+$('links').innerHTML=L.map(l=>`<a href="${esc(l.h)}" target="_blank" rel="noopener">${ICON[l.k]}<span>${l.n}<small>${esc(l.s)}</small></span></a>`).join('');
+if(!L.length){$('contacto').hidden=true;document.querySelectorAll('a[href="#contacto"]').forEach(a=>a.hidden=true)}
 const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[l]);
-  document.getElementById('les').classList.toggle('on',l=='es');document.getElementById('len').classList.toggle('on',l=='en');try{localStorage.setItem('stk_lang',JSON.stringify(l))}catch(e){}};
+  $('les').classList.toggle('on',l=='es');$('len').classList.toggle('on',l=='en');try{localStorage.setItem('stk_lang',JSON.stringify(l))}catch(e){}};
 let l='es';try{const v=localStorage.getItem('stk_lang');l=v?JSON.parse(v):((navigator.language||'es').startsWith('es')?'es':'en')}catch(e){}
-document.getElementById('les').onclick=()=>set('es');document.getElementById('len').onclick=()=>set('en');
-document.getElementById('y').textContent=new Date().getFullYear();set(l);
+$('les').onclick=()=>set('es');$('len').onclick=()=>set('en');
+$('y').textContent=new Date().getFullYear();set(l);
 }
 </script>
 </body>
