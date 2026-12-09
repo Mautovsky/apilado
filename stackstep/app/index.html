@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(location.protocol=='http:'&&location.hostname.endsWith('mautoiglesias.com'))location.replace('https://mautoiglesias.com'+location.pathname+location.search+location.hash)</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StackStep · Focus stacking</title>
+<meta name="theme-color" content="#16301f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm field tool, precise, quiet
+   IDEA: a focus stack seen side on, slices through a mushroom
+   PICTURE: the subject cut by the computed number of focus planes, live
+   COLOUR and TYPE: moss ground, spore white, one fungus orange accent; Figtree
+   LAYOUT: result and picture on top, controls in one column, pro below */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f3,#0e1a13);--card:light-dark(#ffffff,#16261c);--ink:light-dark(#13221a,#e9efe9);--mute:light-dark(#5b6b61,#9db1a4);--moss:light-dark(#1f4d36,#7fc29b);--line:light-dark(#dfe5df,#25392c);--acc:#e0592a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);background:#16301f;color:#eaf3ec}
+header b{font-size:18px}
+.lang{display:flex;gap:4px}.lang button{background:none;border:1px solid #ffffff40;color:inherit;border-radius:8px;min-height:36px;padding:0 10px;font:inherit;cursor:pointer}.lang button.on{background:#eaf3ec;color:#16301f}
+main{max-width:640px;margin:auto;padding:16px 16px 40px;display:grid;gap:14px}
+.move{font-size:18px;margin:10px 0 4px}.move strong{white-space:nowrap}
+.out{font-size:18px;font-weight:600;margin:12px 0 6px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;color:var(--mute)}details[open]>summary::after{content:"−"}
+.tool{border-top:1px solid var(--line)}.tool .body,.tool .veil{padding-bottom:12px}
+.sub{margin-top:12px;border-top:1px solid var(--line)}.sub summary{font-weight:600;color:var(--mute)}
+.veil{display:none}.lock.off .body{display:none}.lock.off .veil{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.lock.off summary{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.big{font-size:clamp(56px,14vw,96px);font-weight:800;line-height:1;color:var(--moss)}
+.big small{font-size:20px;font-weight:600;color:var(--mute);margin-left:6px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:14px}
+.kv div{font-size:14px;color:var(--mute)}.kv strong{display:block;font-size:22px;color:var(--ink);white-space:nowrap}
+.warn{margin-top:12px;font-size:14px;padding:8px 12px;border-radius:10px;background:#e0592a1f;color:light-dark(#9a3410,#ffb08f)}
+.fig{position:relative;min-height:240px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--moss);color:var(--card);border-color:var(--moss)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:46px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font:inherit;cursor:pointer}
+.wide{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mute);font-weight:600}
+tr.cur td{color:var(--moss);font-weight:700}
+.scroll{overflow-x:auto}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);max-width:420px;width:calc(100% - 32px);padding:20px}dialog::backdrop{background:#0008}
+.note{font-size:13px;color:var(--mute)}
+#go{position:fixed;inset:0;z-index:9;background:#0e1a13;color:#eaf3ec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}#go[hidden]{display:none}#goN{font-size:clamp(72px,22vw,140px);font-weight:800;line-height:1}#goTap{width:min(100%,420px);min-height:120px;font-size:24px}#go .ghost{color:#eaf3ec;border-color:#ffffff40}
+footer{text-align:center;padding:0 16px 32px}footer a{color:var(--moss);font-weight:600}
+@media(prefers-reduced-motion:no-preference){#planes line{transition:opacity .3s}}
+</style>
+</head>
+<body>
+<header><b data-t="title">StackStep · Calculadora de apilado</b><div class="lang"><button id="inst" data-t="install" hidden>Instalar</button><button id="les">ES</button><button id="len">EN</button></div></header>
+<main>
+<section class="card">
+  <div class="note" data-t="need">Necesitas</div>
+  <div class="big"><span id="oShots">0</span><small data-t="photos">fotos</small></div>
+  <p class="move"><span data-t="step">Mueve el enfoque</span> <strong id="oStep"></strong> <span data-t="between">entre foto y foto</span><span id="railBox" hidden> · <strong id="oRail"></strong></span></p>
+  <p class="note"><span data-t="dof">Profundidad por foto</span> <span id="oDof"></span> · <span data-t="neff">apertura efectiva</span> <span id="oNeff"></span></p>
+  <div class="warn" id="oWarn" hidden></div>
+  <button class="btn" id="goStart" style="margin-top:14px;width:100%" data-t="goStart">Modo disparo guiado (Pro)</button>
+</section>
+
+<section class="card">
+  <h2 data-t="basic">Tu toma</h2>
+  <label for="sensor" data-t="sensor">Sensor</label>
+  <select id="sensor"></select>
+  <div class="row">
+    <div><label for="mag" data-t="mag">Aumento (x)</label><input id="mag" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="1"></div>
+    <div><label for="fn" data-t="fn">Diafragma (f/)</label><input id="fn" type="number" inputmode="decimal" min="1" max="45" step="0.1" value="8"></div>
+  </div>
+  <label for="depth"><span data-t="depth">Profundidad del sujeto</span> (<span class="uu">mm</span>)</label><input id="depth" type="number" inputmode="decimal" min="0.1" step="0.5" value="10">
+  <p class="note"><a href="#" id="toRail" style="color:var(--moss);font-weight:600" data-t="sizes">Puedes medirla con la herramienta «Medir la profundidad con el carril», más abajo.</a></p>
+  <details class="sub"><summary data-t="fine">Ajustes finos</summary>
+    <div class="row">
+      <div><label for="ov" data-t="ov">Solape</label><select id="ov"><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.3">30%</option><option value="0.4">40%</option></select></div>
+      <div><label for="unit" data-t="units">Unidades (Pro)</label><select id="unit"><option value="mm">mm</option><option value="in" data-t="inches">pulgadas</option></select></div>
+    </div>
+    <label for="crit" data-t="crit">Nitidez</label>
+    <select id="crit"><option value="1" data-t="std">Estándar (redes, pantalla)</option><option value="0.5" data-t="hi">Alta (impresión, recortes)</option></select>
+  </details>
+</section>
+
+<section class="card">
+  <h2 data-t="tools">Herramientas Pro</h2>
+  <div id="proBanner" class="note" style="margin-bottom:8px"><span data-t="proBanner">Desbloquea todas con un pago único.</span></div>
+
+  <details class="tool lock" id="proModes"><summary data-t="railT">Medir la profundidad con el carril</summary>
+    <div class="body">
+      <p class="note" data-t="railHow">Enfoca el punto más cercano y apunta la posición del carril. Luego enfoca el más lejano y apunta la nueva posición.</p>
+      <div class="row">
+        <div><label for="rS"><span data-t="rS">Posición inicial</span> (<span class="uu">mm</span>)</label><input id="rS" type="number" inputmode="decimal" step="0.1" placeholder="12,0"></div>
+        <div><label for="rE"><span data-t="rE">Posición final</span> (<span class="uu">mm</span>)</label><input id="rE" type="number" inputmode="decimal" step="0.1" placeholder="18,5"></div>
+      </div>
+      <p class="note" id="turnsOut"></p>
+      <button class="ghost" id="turnsUse" data-t="turnsUse">Usar como profundidad</button>
+      <label for="pitch"><span data-t="pitch">Avance por vuelta de la rueda (opcional)</span> (<span class="uu">mm</span>)</label>
+      <input id="pitch" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1">
+      <p class="note" data-t="pitchNote">Si lo rellenas, la app también te dice cuántos grados girar la rueda entre fotos.</p>
+    </div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
+
+  <details class="tool lock" id="proMag"><summary data-t="magT">¿Qué aumento tengo?</summary>
+    <div class="body">
+      <div class="row">
+        <div><label for="aF" data-t="aF">Focal (mm)</label><input id="aF" type="number" inputmode="decimal" min="10" value="100"></div>
+        <div><label for="aM" data-t="aM">Aumento máx. del objetivo</label><input id="aM" type="number" inputmode="decimal" min="0" step="0.05" value="1"></div>
+      </div>
+      <div class="row">
+        <div><label for="aE" data-t="aE">Tubos de extensión (mm)</label><input id="aE" type="number" inputmode="decimal" min="0" value="0"></div>
+        <div><label for="aD" data-t="aD">Lente de aproximación</label><select id="aD"><option value="0" data-t="none">Ninguna</option><option value="4.8">Raynox DCR-150 (+4,8)</option><option value="8">Raynox DCR-250 (+8)</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="10">+10</option></select></div>
+      </div>
+      <p id="aOut" class="out"></p>
+      <button class="ghost" id="aUse" data-t="use">Usar este aumento</button>
+      <label for="aW" data-t="aW">O mide: ancho que sale en la foto (mm)</label>
+      <div class="row"><input id="aW" type="number" inputmode="decimal" min="0" step="0.5" placeholder="36"><button class="ghost" id="aWUse" data-t="use">Usar este aumento</button></div>
+      <p class="note" id="aWOut"></p>
+    </div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
+
+  <details class="tool lock" id="proAp"><summary data-t="apT">Diafragma óptimo</summary>
+    <div class="body">
+      <label for="mp" data-t="mp">Megapíxeles de tu cámara</label>
+      <input id="mp" type="number" inputmode="decimal" min="1" step="1" value="24">
+      <p id="apOut" class="out"></p>
+      <p class="note" data-t="apNote">Con apilado no hace falta cerrar: es mejor más fotos a un diafragma nítido que pocas a f/16.</p>
+      <button class="ghost" id="apUse" data-t="apUse">Usar el más nítido</button>
+    </div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
+
+  <details class="tool lock" id="proProf"><summary data-t="profiles">Mis equipos guardados</summary>
+    <div class="body">
+      <div class="chips" id="profList"></div>
+      <p class="note" id="profEmpty" data-t="empty">Aún no has guardado ninguno.</p>
+      <div class="row" style="margin-top:8px"><input id="profName" data-tp="pname" placeholder="Ej. Sony A7 + 90 mm"><button class="ghost" id="profSave" data-t="save">Guardar actual</button></div>
+    </div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
+
+  <details class="tool lock" id="proTable"><summary data-t="table">Tabla por aumento</summary>
+    <div class="body"><div class="scroll"><table><thead><tr><th data-t="tmag">Aumento</th><th data-t="tneff">f/ efectivo</th><th data-t="tdof">Prof. por foto</th><th data-t="tstep">Paso</th><th data-t="tshots">Fotos</th></tr></thead><tbody id="tbody"></tbody></table></div></div><div class="veil"><span data-t="proOnly">Disponible en la versión Pro.</span> <button class="ghost" data-unlock data-t="unlock">Desbloquear</button></div></details>
+</section>
+<details class="card" id="help"><summary data-t="helpT">Instrucciones</summary><div class="hl" lang="es"><h2>Cómo se usa</h2>
+<ol>
+<li><b>Mide tu sujeto.</b> Calcula la distancia entre el punto más cercano y el más lejano que quieres nítido. Con carril, usa la opción de medir por vueltas (Pro).</li>
+<li><b>Rellena tu toma:</b> sensor, aumento, diafragma y profundidad. Si no sabes tu aumento, usa "¿Qué aumento tengo?" (Pro).</li>
+<li><b>Mira el resultado:</b> cuántas fotos hacer y cuánto mover el enfoque entre una y otra.</li>
+<li><b>Dispara:</b> enfoca el punto más cercano, haz la primera foto y avanza el paso indicado hasta llegar al fondo. El modo guiado (Pro) te lleva la cuenta.</li>
+<li><b>Apila</b> las fotos en Helicon Focus, Zerene Stacker o Photoshop.</li>
+</ol>
+<p class="note">Consejos: el solape del 20 % va bien casi siempre; súbelo si hay zonas blandas en el apilado. "Nitidez alta" hace más fotos con un paso más fino, para imprimir o recortar mucho. Si aparece el aviso de difracción, abre el diafragma: es mejor hacer más fotos.</p></div><div class="hl" lang="en" hidden><h2>How to use it</h2>
+<ol>
+<li><b>Measure your subject.</b> Work out the distance between the nearest and farthest points you want sharp. With a rail, use the measure-by-turns option (Pro).</li>
+<li><b>Fill in your shot:</b> sensor, magnification, aperture and depth. If you don't know your magnification, use "What magnification do I have?" (Pro).</li>
+<li><b>Read the result:</b> how many shots to take and how far to move focus between them.</li>
+<li><b>Shoot:</b> focus on the nearest point, take the first shot and move by the step shown until you reach the back. Guided mode (Pro) keeps count for you.</li>
+<li><b>Stack</b> the shots in Helicon Focus, Zerene Stacker or Photoshop.</li>
+</ol>
+<p class="note">Tips: 20% overlap works almost always; raise it if the stack shows soft bands. "High sharpness" uses a finer step for prints or heavy crops. If the diffraction warning shows, open the aperture: more shots are better.</p></div></details>
+</main>
+<footer>
+  <p><button class="btn" id="unlockMain" data-unlock data-t="unlockAll">Desbloquear Pro (pago único, 8,99 €)</button></p>
+  <p><a id="skool" href="#" data-t="skool">Únete a mi comunidad de macro</a></p>
+</footer>
+
+<div id="go" hidden>
+  <div class="note" style="color:#9db1a4" data-t="goShot">Foto</div>
+  <div id="goN">1</div>
+  <div id="goOf" style="font-size:20px"></div>
+  <div id="goMove" style="font-size:22px;font-weight:600"></div>
+  <button class="btn" id="goTap" data-t="goTap">Hecha, siguiente</button>
+  <div class="row" style="width:min(100%,420px)"><button class="ghost" id="goBack" data-t="goBack">Atrás</button><button class="ghost" id="goExit" data-t="goExit">Salir</button></div>
+</div>
+<dialog id="instDlg">
+  <div class="hl" lang="es"><h2 style="margin-top:0">Instalar StackStep</h2><p><b>iPhone:</b> en Safari, pulsa <b>Compartir</b> (el cuadrado con la flecha hacia arriba) y elige <b>Añadir a pantalla de inicio</b>.</p><p><b>Android:</b> en Chrome, abre el menú <b>⋮</b> y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</p><p class="note">Queda con su icono y funciona sin conexión.</p></div>
+  <div class="hl" lang="en" hidden><h2 style="margin-top:0">Install StackStep</h2><p><b>iPhone:</b> in Safari, tap <b>Share</b> (the square with the up arrow) and choose <b>Add to Home Screen</b>.</p><p><b>Android:</b> in Chrome, open the <b>⋮</b> menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p><p class="note">It gets its own icon and works offline.</p></div>
+  <div class="row"><button class="btn" id="instOk">OK</button></div>
+</dialog>
+<dialog id="dlg">
+  <h2 data-t="unlockT">Desbloquear Pro</h2>
+  <p class="note" data-t="unlockD">Pago único, sin anuncios ni suscripción. Al comprar recibirás por email una clave de licencia.</p>
+  <p><a class="btn" id="buyPro" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none" data-t="buy">Comprar Pro · 8,99 €</a></p>
+  <label for="code" data-t="haveKey">¿Ya la tienes? Pégala aquí:</label>
+  <input id="code" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocapitalize="characters" autocomplete="off" spellcheck="false">
+  <p class="note" id="codeMsg"></p>
+  <div class="row"><button class="ghost" id="dClose" data-t="close">Cerrar</button><button class="btn" id="dOk" data-t="activate">Activar</button></div>
+</dialog>
+
+<script>
+{
+const SKOOL_URL = ''; // pon aquí el enlace de tu comunidad de Skool
+// Cobro con Gumroad: enlace del producto StackStep Pro y su "product ID" (Gumroad → producto → Contenido → Clave de licencia)
+const PRO_BUY_URL = 'https://mautophoto.gumroad.com/l/stackstep';
+const GUMROAD_PRODUCT_ID = 'GL-IB_ZoObdL1t6oDGBFUw==';
+const SENSORS=[['ff','Full frame',0.03,36,1.5],['apsc','APS-C (Sony, Nikon, Fuji)',0.02,23.5,1.5],['canon','APS-C Canon',0.019,22.3,1.5],['m43','Micro 4/3',0.015,17.3,4/3],['one','1"',0.011,13.2,1.5]];
+const T={es:{},en:{title:'StackStep · Focus stacking calculator',between:'between shots',fine:'Fine settings',tools:'Pro tools',proBanner:'Unlock them all with a one-time payment.',proOnly:'Available in the Pro version.',railHow:'Focus on the nearest point and note the rail position. Then focus on the farthest point and note the new position.',rS:'Start position',rE:'End position',need:'You need',photos:'shots',step:'Move focus',dof:'Depth per shot',neff:'effective aperture',rail:'Rail rotation',basic:'Your shot',sensor:'Sensor',mag:'Magnification (x)',fn:'Aperture (f/)',depth:'Subject depth',ov:'Overlap',crit:'Sharpness',std:'Standard (social, screen)',hi:'High (print, crops)',railT:'Measure depth with the rail',units:'Units (Pro)',inches:'inches',pitch:'Knob travel per turn (optional)',sizes:'You can measure it with the "Measure depth with the rail" tool below.',turnsUse:'Use as depth',helpT:'Instructions',pitchNote:'If you fill it in, the app also tells you how many degrees to turn the knob between shots.',goStart:'Guided shooting mode (Pro)',goShot:'Shot',goTap:'Done, next',goBack:'Back',goExit:'Exit',goOf:'of',goMove:'Now move',goEnd:'Stack complete!',goFirst:'Focus on the nearest point and shoot',magT:'What magnification do I have?',aF:'Focal length (mm)',aM:'Lens max magnification',aE:'Extension tubes (mm)',aD:'Close-up lens',none:'None',use:'Use this magnification',aW:'Or measure: width shown in the photo (mm)',apT:'Best aperture',mp:'Camera megapixels',apNote:'With stacking you don\'t need to stop down: more shots at a sharp aperture beat a few at f/16.',apUse:'Use the sharpest',from:'From',to:'to',atMin:'at minimum focus',sharp:'Sharpest up to',limit:'acceptable up to',approx:'approx.',pro:'Pro feature',unlock:'Unlock',profiles:'My saved gear',empty:'Nothing saved yet.',pname:'E.g. Sony A7 + 90 mm',save:'Save current',table:'Table by magnification',tmag:'Magnification',tneff:'Effective f/',tdof:'Depth/shot',tstep:'Step',tshots:'Shots',unlockAll:'Unlock Pro (one-time payment, €8.99)',skool:'Join my macro community',unlockT:'Unlock Pro',unlockD:'One-time payment, no ads, no subscription. After buying you will get a license key by email.',buy:'Buy Pro · €8.99',haveKey:'Already have it? Paste it here:',close:'Close',activate:'Activate',bad:'That license key is not valid.',checking:'Checking…',offline:'No connection. Connect to the internet to activate Pro.',notYet:'Sales open very soon.',ok:'Pro unlocked. Thank you!',diff1:'Diffraction starts to soften detail. Open up a bit if you can.',diff2:'Strong diffraction: the image will look soft. Open the aperture.',soon:'Community coming soon',turn:'turn'}};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('stk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('stk_'+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang',(navigator.language||'es').startsWith('es')?'es':'en');
+let last=null,gi=0,lock=null,pro=store.get('pro',false), profs=store.get('profs',[]);
+// guarda el texto español original
+document.querySelectorAll('[data-t]').forEach(e=>T.es[e.dataset.t]=e.textContent);T.en.install='Install';
+T.es.pname='Ej. Sony A7 + 90 mm';Object.assign(T.es,{bad:'Esa clave de licencia no es válida.',checking:'Comprobando…',offline:'Sin conexión. Conéctate a internet para activar Pro.',notYet:'La venta abre muy pronto.',ok:'Pro desbloqueado. ¡Gracias!',diff1:'La difracción empieza a suavizar el detalle. Abre un poco si puedes.',diff2:'Difracción fuerte: la imagen saldrá blanda. Abre el diafragma.',soon:'Comunidad próximamente',turn:'vuelta',goOf:'de',goMove:'Ahora mueve',goEnd:'¡Apilado completo!',goFirst:'Enfoca el punto más cercano y dispara',from:'De',to:'a',atMin:'a mínima distancia',sharp:'Más nítido hasta',limit:'aceptable hasta',approx:'aprox.'});
+const t=k=>T[lang][k]||T.es[k]||k;
+const num=(v,d)=>v.toLocaleString(lang,{maximumFractionDigits:d});
+const U=()=>pro&&$('unit').value=='in'?'in':'mm';
+const fmtLen=mm=>U()=='in'?num(mm/25.4,mm<2.54?4:2)+' in':num(mm,mm<1?3:2)+' mm';
+
+$('sensor').innerHTML=SENSORS.map(s=>`<option value="${s[0]}">${s[1]}</option>`).join('');
+
+function calc(m,N,c,depth,ov){const dof=2*N*c*(m+1)/(m*m);const step=dof*(1-ov);return{dof,step,shots:Math.max(1,Math.ceil(depth/step)+1),neff:N*(1+m)}}
+function vals(){const s=SENSORS.find(x=>x[0]==$('sensor').value)||SENSORS[0];const f=U()=='in'?25.4:1;return{m:Math.max(0.1,+$('mag').value||1),N:Math.max(1,+$('fn').value||8),c:s[2]*(+$('crit').value),depth:Math.max(0.001,+$('depth').value||1)*f,ov:+$('ov').value,pitch:(+$('pitch').value||0)*f}}
+
+function draw(n){
+  const svg=$('pic');if(!svg)return;const k=Math.min(n,60),top=40,bot=210;
+  let l='';for(let i=0;i<k;i++){const y=top+(bot-top)*(k==1?0.5:i/(k-1));l+=`<line x1="20" x2="280" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--acc)" stroke-width="${k>30?0.6:1.1}" opacity=".75"/>`}
+  svg.innerHTML=`<defs><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#8a5326"/></linearGradient><linearGradient id="stem" x1="0" x2="1"><stop offset="0" stop-color="#efe6d6"/><stop offset="1" stop-color="#c9bba3"/></linearGradient></defs>
+  <ellipse cx="150" cy="214" rx="110" ry="10" fill="var(--moss)" opacity=".25"/>
+  <path d="M138 120 C136 160 132 190 128 212 L172 212 C168 190 164 160 162 120Z" fill="url(#stem)"/>
+  <path d="M60 128 C66 70 110 40 150 40 C190 40 234 70 240 128 C200 118 100 118 60 128Z" fill="url(#cap)"/>
+  <path d="M80 112 C110 104 190 104 220 112" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g id="planes">${l}</g>
+  <text x="290" y="34" text-anchor="end" font-size="12" fill="var(--mute)">${n>60?'60 / '+n:''}</text>`;
+}
+
+function render(){
+  const v=vals(),r=calc(v.m,v.N,v.c,v.depth,v.ov);
+  $('oShots').textContent=r.shots;$('oStep').textContent=fmtLen(r.step);$('oDof').textContent=fmtLen(r.dof);$('oNeff').textContent='f/'+num(r.neff,1);
+  const w=$('oWarn');w.hidden=r.neff<=16;w.textContent=r.neff>22?t('diff2'):t('diff1');
+  const showRail=pro&&v.pitch>0;$('railBox').hidden=!showRail;
+  if(showRail)$('oRail').textContent=num(r.step/v.pitch*360,1)+'° · 1/'+num(v.pitch/r.step,0)+' '+t('turn');
+  draw(r.shots);last=r;last.pitch=v.pitch;
+  document.querySelectorAll('.uu').forEach(e=>e.textContent=U()=='in'?'in':'mm');
+  $('tbody').innerHTML=[0.5,0.75,1,1.5,2,2.5,3,4,5].map(m=>{const x=calc(m,v.N,v.c,v.depth,v.ov);return`<tr class="${Math.abs(m-v.m)<.01?'cur':''}"><td>${num(m,2)}x</td><td>f/${num(x.neff,1)}</td><td>${fmtLen(x.dof)}</td><td>${fmtLen(x.step)}</td><td>${x.shots}</td></tr>`}).join('');
+  $('profList').innerHTML=profs.map((p,i)=>`<span class="chip" style="display:inline-flex;align-items:center;gap:6px"><button class="chip" style="border:0;min-height:36px;padding:0 4px" data-p="${i}"></button><button class="chip" style="border:0;min-height:36px;padding:0 6px" data-x="${i}" aria-label="x">×</button></span>`).join('');
+  $('profList').querySelectorAll('[data-p]').forEach(b=>b.textContent=profs[b.dataset.p].name);
+  $('profEmpty').hidden=profs.length>0;
+  store.set('last',{s:$('sensor').value,m:$('mag').value,f:$('fn').value,d:$('depth').value,o:$('ov').value,c:$('crit').value,p:$('pitch').value,u:$('unit').value,mp:$('mp').value});
+}
+function applyLang(){
+  document.querySelectorAll('.hl').forEach(e=>e.hidden=e.lang!=lang);
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  $('les').classList.toggle('on',lang=='es');$('len').classList.toggle('on',lang=='en');
+  const sk=$('skool');if(SKOOL_URL){sk.href=SKOOL_URL}else{sk.removeAttribute('href');sk.textContent=t('soon')}
+  render();
+}
+function applyPro(){['proModes','proProf','proTable','proMag','proAp'].forEach(id=>$(id).classList.toggle('off',!pro));$('proBanner').hidden=pro;$('unit').disabled=!pro;$('unlockMain').hidden=pro;render()}
+
+// Licencia de Gumroad: se comprueba una vez con su API (necesita conexión) y Pro queda guardado en el móvil
+async function checkKey(k){
+  const r=await fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:new URLSearchParams({product_id:GUMROAD_PRODUCT_ID,license_key:k,increment_uses_count:'true'})});
+  const j=await r.json().catch(()=>({}));const pu=j.purchase||{};
+  return !!(j.success&&!pu.refunded&&!pu.chargebacked&&!pu.disputed)}
+
+const l0=store.get('last',null);
+if(l0){$('sensor').value=l0.s;$('mag').value=l0.m;$('fn').value=l0.f;$('depth').value=l0.d;$('ov').value=l0.o;$('crit').value=l0.c;$('pitch').value=l0.p||'';$('unit').value=l0.u||'mm';if(l0.mp)$('mp').value=l0.mp}
+['sensor','mag','fn','depth','ov','crit','pitch','unit'].forEach(id=>$(id).addEventListener('input',()=>render()));
+$('les').onclick=()=>{lang='es';store.set('lang',lang);applyLang();acc()};$('len').onclick=()=>{lang='en';store.set('lang',lang);applyLang();acc()};
+$('profSave').onclick=()=>{const name=$('profName').value.trim()||$('sensor').selectedOptions[0].text+' f/'+$('fn').value;profs.push({name,s:$('sensor').value,m:$('mag').value,f:$('fn').value,c:$('crit').value,p:$('pitch').value,mp:$('mp').value});store.set('profs',profs);$('profName').value='';render()};
+$('profList').addEventListener('click',e=>{const p=e.target.closest('[data-p]'),x=e.target.closest('[data-x]');
+  if(x){profs.splice(+x.dataset.x,1);store.set('profs',profs);render()}
+  else if(p){const q=profs[+p.dataset.p];$('sensor').value=q.s;$('mag').value=q.m;$('fn').value=q.f;$('crit').value=q.c;$('pitch').value=q.p||'';if(q.mp)$('mp').value=q.mp;render();acc()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-unlock]')){$('codeMsg').textContent='';$('dlg').showModal()}});
+$('dClose').onclick=()=>$('dlg').close();
+$('dOk').onclick=async()=>{const k=$('code').value.trim();if(!k)return;
+  if(!GUMROAD_PRODUCT_ID){$('codeMsg').textContent=t('notYet');return}
+  $('codeMsg').textContent=t('checking');$('dOk').disabled=true;
+  try{if(await checkKey(k)){pro=true;store.set('pro',true);store.set('key',k);$('codeMsg').textContent=t('ok');applyPro();setTimeout(()=>$('dlg').close(),900)}else $('codeMsg').textContent=t('bad')}
+  catch(e){$('codeMsg').textContent=t('offline')}
+  $('dOk').disabled=false};
+{const b=$('buyPro');if(PRO_BUY_URL){b.href=PRO_BUY_URL}else{b.removeAttribute('href');b.style.opacity=.5;b.onclick=()=>{$('codeMsg').textContent=t('notYet')}}}
+
+function goShow(){const n=last.shots;
+  if(gi>=n){$('goN').textContent='✓';$('goOf').textContent=t('goEnd');$('goMove').textContent='';$('goTap').hidden=true;return}
+  $('goTap').hidden=false;$('goN').textContent=gi+1;$('goOf').textContent=t('goOf')+' '+n;
+  $('goMove').textContent=gi==0?t('goFirst'):t('goMove')+' '+fmtLen(last.step)+(last.pitch>0?' · '+num(last.step/last.pitch*360,0)+'°':'')}
+$('goStart').onclick=async()=>{if(!pro){$('codeMsg').textContent='';$('dlg').showModal();return}
+  gi=0;$('go').hidden=false;goShow();try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+$('goTap').onclick=()=>{gi++;try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}goShow()};
+$('goBack').onclick=()=>{if(gi>0)gi--;goShow()};
+$('goExit').onclick=()=>{$('go').hidden=true;try{lock&&lock.release()}catch(e){}};
+function sens(){return SENSORS.find(x=>x[0]==$('sensor').value)||SENSORS[0]}
+function acc(){const f=+$('aF').value||100,m0=+$('aM').value||0,E=+$('aE').value||0,D=+$('aD').value||0;
+  const lo=E/f+f*D/1000,hi=m0+lo;$('aOut').textContent=(lo>0.01?t('from')+' '+num(lo,2)+'x '+t('to')+' ':'')+num(hi,2)+'x '+t('atMin')+' ('+t('approx')+')';
+  const w=+$('aW').value;$('aWOut').textContent=w>0?'= '+num(sens()[3]/w,2)+'x':'';
+  const s=sens(),mp=Math.max(1,+$('mp').value||24),px=Math.sqrt(mp*1e6*s[4]),pp=s[3]/px,m=Math.max(0.1,+$('mag').value||1);
+  const n1=2*pp/0.001342/(1+m),n2=3*pp/0.001342/(1+m);
+  $('apOut').textContent=t('sharp')+' f/'+num(n1,1)+' · '+t('limit')+' f/'+num(n2,1);
+  return{hi,n1,mag:w>0?s[3]/w:0}}
+['aF','aM','aE','aD','aW','mp','sensor','mag'].forEach(id=>$(id).addEventListener('input',acc));
+$('aUse').onclick=()=>{$('mag').value=+acc().hi.toFixed(2);render();acc()};
+$('aWUse').onclick=()=>{const a=acc();if(a.mag){$('mag').value=+a.mag.toFixed(2);render();acc()}};
+$('apUse').onclick=()=>{$('fn').value=+acc().n1.toFixed(1);render()};
+$('toRail').onclick=e=>{e.preventDefault();const d=$('proModes');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})};
+function railM(){const a=$('rS').value,b=$('rE').value;if(a===''||b===''){$('turnsOut').textContent='';return 0}
+  const d=Math.abs(+b-+a);$('turnsOut').textContent='= '+num(d,2)+' '+(U()=='in'?'in':'mm');return d}
+['rS','rE'].forEach(id=>$(id).addEventListener('input',railM));
+$('turnsUse').onclick=()=>{const d=railM();if(d>0){$('depth').value=+d.toFixed(3);render()}};
+applyLang();applyPro();acc();
+{let bip=null;const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('inst').hidden=!!sa;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e});addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('inst').onclick=async()=>{if(bip){bip.prompt();try{await bip.userChoice}catch(e){}bip=null}else $('instDlg').showModal()};$('instOk').onclick=()=>$('instDlg').close()}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
