@@ -39,7 +39,7 @@ nav a:hover{color:var(--acc)}
 #menuB{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;padding:10px}
 #menuB span{display:block;height:1.5px;background:var(--ink);margin:6px 0}
 #menuX{display:none;background:none;border:0;font-size:34px;font-weight:300;width:48px;height:48px;cursor:pointer}
-@media(max-width:960px){#menuB{display:block}nav{position:fixed;inset:0;background:#fff;display:none;z-index:20;padding:80px 24px}nav.open{display:block}nav ul{flex-direction:column;gap:0}nav a{font-size:20px;padding:16px 0;border-bottom:1px solid var(--line)}#menuX{display:block;position:absolute;top:14px;right:14px}.mark b{font-size:18px}}
+@media(max-width:1180px){#menuB{display:block}nav{position:fixed;inset:0;background:#fff;display:none;z-index:20;padding:80px 24px}nav.open{display:block}nav ul{flex-direction:column;gap:0}nav a{font-size:20px;padding:16px 0;border-bottom:1px solid var(--line)}#menuX{display:block;position:absolute;top:14px;right:14px}.mark b{font-size:18px}}
 .hero{position:relative;height:min(calc(100svh - 100px),900px);min-height:520px;color:#fff;background:var(--dark);overflow:hidden;display:grid;place-items:center;text-align:center}
 .hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .hero .sl.on{opacity:1}
@@ -103,6 +103,11 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .sl,.gal img{transition:none}}
+.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1000px;margin:auto}
+.forms>div{background:#fff;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start}
+.forms h3{font:400 clamp(26px,3vw,34px)/1.1 Jost;margin:14px 0 14px}.forms p{color:var(--mute);margin:0 0 26px}
+.forms .btn{margin-top:auto}
+@media(max-width:760px){.forms{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -117,6 +122,7 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
     <li><a href="galeria/" data-es="Galería" data-en="Gallery">Galería</a></li>
     <li><a href="#tienda" data-es="Tienda" data-en="Shop">Tienda</a></li>
     <li><a href="stackstep/">StackStep</a></li>
+    <li><a href="#formacion" data-es="Formación" data-en="Training">Formación</a></li>
     <li><a href="#comunidad" data-es="Comunidad" data-en="Community">Comunidad</a></li>
     <li><a href="#sobre-mi" data-es="Sobre mí" data-en="About">Sobre mí</a></li>
     <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
@@ -189,6 +195,28 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
     <p data-es="Formación paso a paso de fotografía macro, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos cada mes." data-en="Step-by-step training in macro photography, editing, growing on social media and working with brands. With monthly challenges and contests.">Formación paso a paso de fotografía macro, revelado, crecimiento en redes y colaboraciones con marcas. Con retos y concursos cada mes.</p>
   </div>
 </div>
+
+<section id="formacion">
+  <div class="head">
+    <div class="eyebrow" data-es="Formación" data-en="Training">Formación</div>
+    <h2 data-es="Aprende macro conmigo" data-en="Learn macro with me">Aprende macro conmigo</h2>
+    <p class="lead" data-es="Clases a tu medida, de tú a tú o en grupo. Escríbeme y lo organizamos." data-en="Tailored lessons, one to one or in a group. Write to me and we'll set it up.">Clases a tu medida, de tú a tú o en grupo. Escríbeme y lo organizamos.</p>
+  </div>
+  <div class="forms">
+    <div>
+      <span class="pill" data-es="Individual" data-en="One to one">Individual</span>
+      <h3 data-es="Formación 1 a 1" data-en="1-to-1 training">Formación 1 a 1</h3>
+      <p data-es="Una sesión solo para ti, adaptada a tu nivel, a tu equipo y a lo que quieras mejorar." data-en="A session just for you, adapted to your level, your gear and what you want to improve.">Una sesión solo para ti, adaptada a tu nivel, a tu equipo y a lo que quieras mejorar.</p>
+      <a class="btn solid" href="mailto:mautophoto@gmail.com?subject=Formaci%C3%B3n%201%20a%201" data-es="Pedir información" data-en="Ask for details">Pedir información</a>
+    </div>
+    <div>
+      <span class="pill" data-es="Grupos" data-en="Groups">Grupos</span>
+      <h3 data-es="Formación en grupo" data-en="Group training">Formación en grupo</h3>
+      <p data-es="Para grupos, asociaciones y clubes de fotografía. Cuéntame qué buscáis y preparo la formación." data-en="For groups, associations and photography clubs. Tell me what you're looking for and I'll prepare the training.">Para grupos, asociaciones y clubes de fotografía. Cuéntame qué buscáis y preparo la formación.</p>
+      <a class="btn solid" href="mailto:mautophoto@gmail.com?subject=Formaci%C3%B3n%20en%20grupo" data-es="Pedir información" data-en="Ask for details">Pedir información</a>
+    </div>
+  </div>
+</section>
 
 <section id="sobre-mi" class="paper">
   <div class="about">
