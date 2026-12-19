@@ -8,12 +8,13 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tiny Worlds · Curso de macro manual · Mauto Iglesias</title>
-<meta name="description" content="Curso online de fotografía macro manual de Mauto Iglesias. Únete a la lista prioritaria y consíguelo a precio de lanzamiento.">
+<meta name="description" content="Aprende a fotografiar los pequeños mundos del bosque con enfoque manual. Curso online de Mauto Iglesias. Únete a la lista prioritaria y consíguelo por 59,90 €.">
 <meta property="og:title" content="Tiny Worlds · Curso de macro manual · Mauto Iglesias">
-<meta property="og:description" content="Curso online de fotografía macro manual de Mauto Iglesias. Únete a la lista prioritaria y consíguelo a precio de lanzamiento.">
+<meta property="og:description" content="Aprende a fotografiar los pequeños mundos del bosque con enfoque manual. Curso online de Mauto Iglesias. Únete a la lista prioritaria y consíguelo por 59,90 €.">
 <meta property="og:image" content="https://mautoiglesias.com/img/proteccion.jpg">
 <meta name="theme-color" content="#0b0f0c">
 <link rel="icon" href="../favicon.svg">
+<link rel="preload" as="image" href="../img/proteccion.webp">
 <link rel="preload" href="/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* latin-ext */
 @font-face {
@@ -334,63 +335,77 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
 .steps div{background:#fff;padding:34px 28px}.steps b{display:block;font:400 20px Jost;margin:10px 0 8px}
 .steps div::before{counter-increment:s;content:"0" counter(s);font:400 34px Jost;color:var(--acc)}
 .steps p{margin:0;color:var(--mute);font-size:16px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px;margin:auto;counter-reset:s}
-.steps div{background:#fff;padding:34px 28px}.steps b{display:block;font:400 20px Jost;margin:10px 0 8px}
-.steps div::before{counter-increment:s;content:"0" counter(s);font:400 34px Jost;color:var(--acc)}
-.steps p{margin:0;color:var(--mute);font-size:16px}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);max-width:1000px;margin:auto}
-.shots figure{margin:0;text-align:center}
-.shots .fr{border:10px solid #111;border-radius:34px;overflow:hidden;background:#111;box-shadow:0 30px 60px -30px #0008;aspect-ratio:390/844}
-.shots .fr img{width:100%;height:100%;object-fit:cover;object-position:top}
-.shots figcaption{margin-top:16px;color:var(--mute);font-size:15px}
-.shots figcaption b{display:block;color:var(--ink);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin-bottom:4px}
-@media(max-width:700px){.shots{grid-template-columns:minmax(0,1fr);max-width:300px}}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);max-width:1000px;margin:auto}
-.plan{border:1px solid var(--line);padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;background:#fff}
-.plan.pro{background:var(--dark);color:#e9ece9;border-color:var(--dark)}
-.plan h3{font:400 30px Jost;margin:10px 0 4px}.plan .pr{font:400 36px Jost;margin:0 0 4px}
-.plan ul{list-style:none;padding:0;margin:18px 0 28px;color:var(--mute)}.plan.pro ul{color:#b9c2bb}
-.plan li{padding:8px 0;border-bottom:1px solid var(--line)}.plan.pro li{border-color:#ffffff18}
-.plan li::before{content:"—";color:var(--acc);margin-right:12px}
-.plan .btn{margin-top:auto}.plan.pro .btn.solid{background:#9c6518;border-color:#9c6518}.plan.pro .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
-.plan .pill{align-self:flex-start}.plan.pro .pill{color:#d9b27a;border-color:#ffffff30}
-@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}}
-.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1000px;margin:auto}
-.inst>div{background:#fff;padding:clamp(28px,4vw,44px)}.inst h3{font:400 26px Jost;margin:0 0 14px}
-.inst ol{margin:0;padding-left:22px;color:var(--mute)}.inst li{padding:6px 0}.inst li b{color:var(--ink);font-weight:500}
-@media(max-width:760px){.inst{grid-template-columns:minmax(0,1fr)}}
-.cta{text-align:center}.cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .faq{max-width:820px;margin:auto}
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
 .faq summary{cursor:pointer;font:400 20px Jost;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::after{content:"+";color:var(--acc);font-size:26px;line-height:1}.faq details[open] summary::after{content:"–"}
 .faq p{color:var(--mute);margin:12px 0 0}
 
-.phero .btn.solid{background:#9c6518;border-color:#9c6518}.phero h1{margin-bottom:6px}.phero .sub{font:500 13px Jost;letter-spacing:.32em;text-transform:uppercase;margin:0 0 22px;color:#e4e9e5;font-style:normal}
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1100px;margin:auto;counter-reset:m}
-.mods div{background:#fff;padding:32px 28px}.mods div::before{counter-increment:m;content:"0" counter(m);font:400 32px Jost;color:var(--acc)}
-.mods b{display:block;font:400 20px Jost;margin:8px 0 8px}.mods p{margin:0;color:var(--mute);font-size:16px}
-.more{text-align:center;color:var(--mute);margin-top:24px;font-style:italic}
+.phero{min-height:min(92svh,860px)}
+.phero .btn.solid,.btn.gold{background:#9c6518;border-color:#9c6518;color:#fff}.btn.gold:hover{background:#7f5213;border-color:#7f5213}
+.phero h1{margin-bottom:4px}.phero .sub{font:500 13px Jost;letter-spacing:.32em;text-transform:uppercase;margin:0 0 26px;color:#e4e9e5;font-style:normal}
+.phero .hook{font:400 clamp(22px,2.6vw,32px)/1.35 Jost;color:#fff;font-style:normal;margin:0 auto 18px;max-width:22em}
+.micro{display:block;margin-top:14px;font-size:13px;letter-spacing:.08em;color:#d9dfda}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:var(--dark)}
+.strip img{width:100%;aspect-ratio:2/3;object-fit:cover}
+@media(max-width:760px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cap{background:var(--dark);color:#a9b2ab;text-align:center;font:italic 500 19px "Cormorant Garamond",serif;padding:18px 16px 26px;margin:0}
+.pain{max-width:760px;margin:auto}
+.pain ul{list-style:none;padding:0;margin:0 0 34px}
+.pain li{padding:16px 0 16px 40px;border-bottom:1px solid var(--line);position:relative;color:var(--ink)}
+.pain li::before{content:"✕";position:absolute;left:4px;top:15px;color:#a23b2a;font-weight:500}
+.turn{font:400 clamp(26px,3.2vw,38px)/1.25 Jost;text-align:center;margin:0 0 10px}
+.turn+p{text-align:center;color:var(--mute);max-width:36em;margin:0 auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1200px;margin:auto}
+.split .ph{aspect-ratio:4/5;overflow:hidden}.split .ph img{width:100%;height:100%;object-fit:cover}
+.split ul{list-style:none;padding:0;margin:0}.split li{padding:14px 0 14px 38px;border-bottom:1px solid var(--line);position:relative;color:var(--mute)}
+.split li b{color:var(--ink);font-weight:500}
+.split li::before{content:"✓";position:absolute;left:4px;top:13px;color:#9c6518;font-weight:600}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.split .ph{aspect-ratio:4/3}}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2vw,24px);max-width:1200px;margin:auto}
+.mod{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.mod .ph{aspect-ratio:16/10;overflow:hidden;background:#111}.mod .ph img{width:100%;height:100%;object-fit:cover}
+.mod .bx{padding:24px 24px 28px}.mod .n{font:400 13px Jost;letter-spacing:.26em;color:#9c6518;text-transform:uppercase}
+.mod b{display:block;font:400 22px/1.25 Jost;margin:8px 0 10px}.mod p{margin:0;color:var(--mute);font-size:16px}
+.more{text-align:center;color:var(--mute);margin-top:28px;font:italic 500 20px "Cormorant Garamond",serif}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);max-width:1000px;margin:auto}
+.who>div{background:#fff;padding:clamp(28px,4vw,44px)}.who h3{font:400 24px Jost;margin:0 0 14px}
+.who ul{list-style:none;padding:0;margin:0}.who li{padding:10px 0 10px 32px;position:relative;color:var(--mute);border-bottom:1px solid var(--line)}
+.who .y li::before{content:"✓";position:absolute;left:2px;color:#9c6518;font-weight:600}.who .n li::before{content:"✕";position:absolute;left:2px;color:#a23b2a}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
 .bon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);max-width:760px;margin:auto}
 .bon div{border:1px solid #ffffff30;padding:40px 24px;text-align:center}.bon b{display:block;font:400 24px Jost;color:#fff;margin:10px 0 6px}.bon span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#d9b27a}
 .bon svg{width:34px;height:34px;color:#d9b27a}
 @media(max-width:560px){.bon{grid-template-columns:minmax(0,1fr)}}
-.prices{display:flex;justify-content:center;gap:clamp(24px,6vw,80px);flex-wrap:wrap;text-align:center}
-.prices div span{display:block;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
-.prices .p1 b{font:400 44px Jost;color:var(--mute)}.prices .p2 b{font:400 64px Jost;color:var(--ink)}
-.pnote{text-align:center;color:var(--mute);margin:20px auto 0;max-width:34em}
-.form{max-width:560px;margin:auto;background:#fff;border:1px solid var(--line);padding:clamp(28px,5vw,48px)}
+.offer{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.offer{grid-template-columns:minmax(0,1fr)}}
+.price{background:var(--dark);color:#e9ece9;padding:clamp(28px,4vw,44px)}
+.price .row1{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #ffffff20;padding:0 0 14px;margin:0 0 14px;color:#a9b2ab}
+.price .row1 s{font:400 26px Jost;color:#8a938c}
+.price .row2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .row2 b{font:400 56px/1 Jost;color:#fff}.price .lab{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.price .save{display:inline-block;margin-top:14px;background:#9c6518;color:#fff;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px}
+.price ul{list-style:none;padding:0;margin:24px 0 0;color:#c4ccc6}.price li{padding:8px 0 8px 30px;position:relative;border-top:1px solid #ffffff14}.price li::before{content:"✓";position:absolute;left:2px;color:#d9b27a}
+.form{background:#fff;border:1px solid var(--line);padding:clamp(28px,4vw,44px)}
+.form h3{font:400 28px Jost;margin:0 0 8px}.form .fl{color:var(--mute);margin:0 0 24px}
 .form label{display:block;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
 .form input[type=text],.form input[type=email],.form select{width:100%;min-height:50px;border:1px solid #cfd3cd;padding:0 14px;font:300 17px Jost;margin-bottom:18px;background:#fff;color:var(--ink);border-radius:0}
 .form .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:4px 0 22px;text-transform:none;letter-spacing:0;font-weight:300}
 .form .chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#9c6518}
-.form .btn{width:100%}.form .msg{margin:16px 0 0;text-align:center}
-.form .hp{position:absolute;left:-9999px}
+.form .btn{width:100%}.form .msg{margin:16px 0 0;text-align:center}.form .hp{position:absolute;left:-9999px}
+.form .safe{font-size:13px;color:var(--mute);text-align:center;margin:14px 0 0}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1100px;margin:auto}
 .about .ph{aspect-ratio:3/4;overflow:hidden}.about .ph img{width:100%;height:100%;object-fit:cover}.about p{color:var(--mute)}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:26px}.stats b{display:block;font:400 34px Jost;color:var(--ink)}.stats span{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 @media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about .ph{aspect-ratio:4/3}}
-.mini{text-align:center;padding:26px 16px;background:var(--dark);color:#a9b2ab;font-size:13px;letter-spacing:.12em}.mini a{color:#fff;margin:0 10px}
-header .bar{justify-content:space-between}.lnk{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.final{position:relative;color:#fff;text-align:center;overflow:hidden;background:var(--dark);padding:clamp(90px,12vw,160px) 20px}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.final .tx{position:relative;max-width:720px;margin:auto}.final h2{color:#fff}.final p{font:italic 500 22px/1.5 "Cormorant Garamond",serif;color:#e4e9e5;margin:0 0 30px}
+.mini{text-align:center;padding:26px 16px 90px;background:var(--dark);color:#a9b2ab;font-size:13px;letter-spacing:.12em}.mini a{color:#fff;margin:0 10px}
+.lnk{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0b0f0cf2;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:12px;color:#fff;transform:translateY(110%);transition:transform .35s}
+.sticky.on{transform:none}.sticky span{font-size:14px}.sticky b{font-weight:500}.sticky .btn{min-height:44px;padding:0 18px;font-size:12px}
+@media(max-width:860px){.sticky{display:flex}}
 </style>
 </head>
 <body>
@@ -399,59 +414,93 @@ header .bar{justify-content:space-between}.lnk{font-size:12px;font-weight:500;le
   <a class="lnk" href="../en/course/">English</a>
 </div></header>
 
-<div class="phero">
+<div class="phero" id="top">
   <img src="../img/proteccion.webp" alt="" fetchpriority="high" style="object-position:50% 62%">
   <div class="tx">
     <div class="eyebrow">Curso online · Próximamente</div>
     <h1>Tiny Worlds</h1>
     <p class="sub">Curso de macro manual</p>
-    <p>Aprende a fotografiar los pequeños mundos del bosque con enfoque manual: del equipo y la luz al apilado y el revelado final.</p>
-    <a class="btn solid" href="#lista">Unirme a la lista prioritaria</a>
+    <p class="hook">Aprende a convertir una seta de dos centímetros en una foto que nadie pueda dejar de mirar.</p>
+    <a class="btn solid" href="#lista">Quiero entrar en la lista</a>
+    <span class="micro">Precio de lanzamiento solo para la lista: 59,90&nbsp;€</span>
   </div>
 </div>
+<div class="strip"><img src="../img/orange-cap-s.webp" alt="" loading="lazy"><img src="../img/flor-plumosa-s.webp" alt="" loading="lazy"><img src="../img/seta-negra-s.webp" alt="" loading="lazy"><img src="../img/alien-flower-s.webp" alt="" loading="lazy"><img src="../img/helecho-s.webp" alt="" loading="lazy"><img src="../img/first-drops-s.webp" alt="" loading="lazy"></div>
+<p class="cap">Fotos mías, hechas con el mismo proceso que te enseño en el curso.</p>
+
+<section>
+  <div class="head"><div class="eyebrow">¿Te suena?</div><h2>Sales al bosque con ganas… y vuelves con fotos que no transmiten lo que viste</h2></div>
+  <div class="pain"><ul><li>Media seta nítida y la otra mitad borrosa.</li><li>Fondos sucios, con ramas y manchas que se comen al sujeto.</li><li>Una luz plana que deja todo sin volumen ni magia.</li><li>Apilados con halos, fantasmas o zonas blandas que no sabes de dónde salen.</li><li>Colores apagados que en Lightroom no consigues arreglar.</li></ul>
+  <p class="turn">No te falta talento. Te falta un método.</p><p>El macro manual tiene muchas piezas: equipo, luz, enfoque, apilado y revelado. Cuando las unes en un proceso claro, las fotos dejan de salir por casualidad y empiezan a salir cuando tú quieres.</p></div>
+</section>
+
+<section class="paper">
+  <div class="split">
+    <div class="ph"><img src="../img/brote.webp" alt="" loading="lazy" style="object-position:50% 45%"></div>
+    <div><div class="eyebrow">Lo que vas a conseguir</div><h2>De fotos «correctas» a imágenes que hacen parar el scroll</h2><ul><li><b>Nitidez de punta a punta,</b> con un apilado manual limpio, sin halos ni zonas blandas.</li><li><b>Luz con intención:</b> volumen, contraluces y ambiente con LED y difusores.</li><li><b>Fondos limpios y con color,</b> que separan al sujeto y cuentan una historia.</li><li><b>Un revelado con estilo propio,</b> con luces cálidas, sombras frías y el sujeto que destaca.</li><li><b>Un proceso que puedes repetir</b> en cada salida, sin depender de la suerte.</li></ul>
+    <p style="margin-top:30px"><a class="btn gold" href="#lista">Quiero entrar en la lista</a></p></div>
+  </div>
+</section>
 
 <section id="temario">
-  <div class="head"><div class="eyebrow">Qué vas a aprender</div><h2>Todo mi proceso, paso a paso</h2><p class="lead">Cómo trabajo cada foto, desde que salgo al bosque hasta que la publico.</p></div>
-  <div class="mods"><div><b>Equipo para macro manual</b><p>Objetivos, tubos de extensión, Raynox y carril: qué necesitas de verdad y cómo sacarle partido.</p></div><div><b>La luz</b><p>Luces LED, difusores y contraluces para dar volumen, color y ambiente.</p></div><div><b>Sujetos y composición</b><p>Cómo encontrar setas, flores y musgos en el bosque y componer la escena.</p></div><div><b>Apilado de enfoque manual</b><p>Cuántas fotos hacer, cuánto mover el enfoque y cómo evitar los errores típicos.</p></div><div><b>Revelado en Lightroom</b><p>Mi forma de revelar: luces cálidas, sombras frías y el sujeto separado del fondo.</p></div><div><b>Apilado en el ordenador</b><p>Unir las fotos con Helicon Focus y con Photoshop, y retocar los fallos.</p></div></div>
+  <div class="head"><div class="eyebrow">El temario</div><h2>Todo mi proceso, de la salida al bosque a la foto final</h2></div>
+  <div class="mods"><div class="mod"><div class="ph"><img src="../img/alien-flower-s.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="bx"><span class="n">Módulo 1</span><b>Equipo para macro manual</b><p>Objetivos, tubos de extensión, Raynox y carril: qué necesitas de verdad, qué no, y cómo sacarle todo el partido a lo que ya tienes.</p></div></div><div class="mod"><div class="ph"><img src="../img/lamparas-de-outono-s.webp" alt="" loading="lazy" style="object-position:50% 35%"></div><div class="bx"><span class="n">Módulo 2</span><b>La luz</b><p>Luces LED, difusores y contraluces para dar volumen, color y ambiente a sujetos diminutos.</p></div></div><div class="mod"><div class="ph"><img src="../img/en-familia-s.webp" alt="" loading="lazy" style="object-position:50% 40%"></div><div class="bx"><span class="n">Módulo 3</span><b>Sujetos y composición</b><p>Dónde y cuándo buscar setas, flores y musgos, y cómo componer para que el sujeto respire.</p></div></div><div class="mod"><div class="ph"><img src="../img/the-wait-s.webp" alt="" loading="lazy" style="object-position:50% 35%"></div><div class="bx"><span class="n">Módulo 4</span><b>Apilado de enfoque manual</b><p>Cuántas fotos hacer, cuánto mover el enfoque y cómo evitar los errores que arruinan un apilado.</p></div></div><div class="mod"><div class="ph"><img src="../img/orange-cap-s.webp" alt="" loading="lazy" style="object-position:50% 30%"></div><div class="bx"><span class="n">Módulo 5</span><b>Revelado en Lightroom</b><p>Mi forma de revelar, paso a paso: del archivo plano a una imagen con atmósfera.</p></div></div><div class="mod"><div class="ph"><img src="../img/gotas-s.webp" alt="" loading="lazy" style="object-position:50% 40%"></div><div class="bx"><span class="n">Módulo 6</span><b>Apilado en el ordenador</b><p>Unir las fotos con Helicon Focus y con Photoshop, y corregir halos y fallos a mano.</p></div></div></div>
   <p class="more">Y más contenido que iré añadiendo.</p>
 </section>
 
+<section class="paper">
+  <div class="head"><div class="eyebrow">Para quién es</div><h2>¿Es para ti?</h2></div>
+  <div class="who"><div class="y"><h3>Es para ti si</h3><ul><li>Te apasiona la naturaleza y quieres que tus fotos macro den un salto de verdad.</li><li>Prefieres el enfoque manual y quieres dominar el apilado sin depender de la suerte.</li><li>Quieres aprender un proceso completo, de la toma al revelado, y no trucos sueltos.</li></ul></div><div class="n"><h3>No es para ti si</h3><ul><li>Buscas resultados sin salir al campo ni practicar.</li><li>Esperas un curso de teoría sin aplicación real.</li></ul></div></div>
+</section>
+
 <section class="on-dark">
-  <div class="head"><div class="eyebrow">Bonus</div><h2>Bonus sorpresa</h2><p class="lead">El curso vendrá con bonus exclusivos. Quienes estén en la lista prioritaria sabrán primero qué incluyen.</p></div>
+  <div class="head"><div class="eyebrow">Bonus</div><h2>Bonus sorpresa</h2><p class="lead">El curso viene con bonus exclusivos que te ahorrarán tiempo en el campo y en el ordenador. Quienes estén en la lista serán los primeros en descubrirlos.</p></div>
   <div class="bon"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Bonus 1</b><span>Se desvela en el lanzamiento</span></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Bonus 2</b><span>Se desvela en el lanzamiento</span></div></div>
 </section>
 
-<section id="lista" class="paper">
-  <div class="head"><div class="eyebrow">Precio</div><h2>Precio especial para la lista</h2></div>
-  <div class="prices"><div class="p1"><span>Precio del curso</span><b>89 €</b></div><div class="p2"><span>Lista prioritaria</span><b>59,90 €</b></div></div>
-  <p class="pnote">Precio para quienes estén en la lista, durante los primeros días del lanzamiento.</p>
-  <form class="form" id="f" style="margin-top:48px" novalidate>
-    <h3 style="font:400 28px Jost;margin:0 0 8px">Únete a la lista prioritaria</h3>
-    <p style="color:var(--mute);margin:0 0 24px">Te aviso por email cuando salga el curso, con tu precio de 59,90&nbsp;€. Apuntarte no te obliga a comprar.</p>
-    <label for="fn">Nombre</label><input type="text" id="fn" name="NOMBRE" autocomplete="given-name">
-    <label for="fe">Email</label><input type="email" id="fe" name="EMAIL" autocomplete="email" required>
-    <label for="fl">Tu nivel en macro</label><select id="fl" name="NIVEL"><option>Estoy empezando</option><option>Ya hago macro</option><option>Hago macro y apilado</option></select>
-    <input class="hp" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="chk"><input type="checkbox" id="fc" required><span>Acepto recibir emails sobre el curso y la <a href="../privacidad/">política de privacidad</a>. Puedes darte de baja cuando quieras.</span></label>
-    <button class="btn solid" type="submit">Apuntarme</button>
-    <p class="msg" id="fm" role="status"></p>
-  </form>
-</section>
-
-<section>
-  <div class="about">
-    <div class="ph"><img src="../img/mauto.webp" alt="Adrián Iglesias (Mauto) con su cámara en el bosque" loading="lazy" style="object-position:50% 20%"></div>
-    <div><div class="eyebrow">Quién te enseña</div><h2>Soy Adrián Iglesias (Mauto)</h2><p>Fotografío lo pequeño del bosque: setas, flores, musgos y brotes que casi nadie se para a mirar. Trabajo con enfoque manual, apilado de enfoque e iluminación artificial para sacar texturas y colores que a simple vista no se ven.</p><p>Comparto mi trabajo con una comunidad de miles de personas en redes y colaboro con marcas como SmallRig, AstrHori y Freewell.</p></div>
+<section id="lista">
+  <div class="head"><div class="eyebrow">Precio de lanzamiento</div><h2>Entra en la lista y paga menos</h2></div>
+  <div class="offer">
+    <div class="price">
+      <div class="row1"><span class="lab">Precio del curso</span><span style="font:400 26px Jost;color:#c4ccc6">89&nbsp;€</span></div>
+      <div class="row2"><span class="lab">Tu precio en la lista</span><b>59,90&nbsp;€</b></div>
+      <span class="save">Ahorras 29,10&nbsp;€</span>
+      <ul><li>Acceso al curso completo</li><li>Bonus sorpresa incluidos</li><li>Aviso antes que nadie del lanzamiento</li><li>Sin compromiso: apuntarte no te obliga a comprar</li></ul>
+      <p style="color:#a9b2ab;font-size:14px;margin:20px 0 0">El precio de la lista solo estará disponible durante los primeros días del lanzamiento. Después, el curso costará 89&nbsp;€.</p>
+    </div>
+    <form class="form" id="f" novalidate>
+      <h3>Únete a la lista prioritaria</h3><p class="fl">Te escribiré en cuanto el curso esté listo, con tu acceso al precio de 59,90&nbsp;€.</p>
+      <label for="fn">Nombre</label><input type="text" id="fn" name="NOMBRE" autocomplete="given-name">
+      <label for="fe">Email</label><input type="email" id="fe" name="EMAIL" autocomplete="email" required>
+      <label for="fl">Tu nivel en macro</label><select id="fl" name="NIVEL"><option>Estoy empezando</option><option>Ya hago macro</option><option>Hago macro y apilado</option></select>
+      <input class="hp" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="chk"><input type="checkbox" id="fc" required><span>Acepto recibir emails sobre el curso y la <a href="../privacidad/">política de privacidad</a>.</span></label>
+      <button class="btn gold" type="submit">Quiero mi plaza en la lista</button>
+      <p class="safe">Sin spam. Puedes darte de baja con un clic.</p>
+      <p class="msg" id="fm" role="status"></p>
+    </form>
   </div>
 </section>
 
 <section class="paper">
-  <div class="head"><div class="eyebrow">Preguntas</div><h2>Preguntas frecuentes</h2></div>
-  <div class="faq"><details><summary>¿Cuándo sale el curso?</summary><p>Muy pronto. Quienes estén en la lista prioritaria serán los primeros en saberlo, por email.</p></details><details><summary>¿Cómo es el curso?</summary><p>Es un curso grabado en vídeo: lo ves cuando quieras y a tu ritmo.</p></details><details><summary>¿Apuntarme me obliga a comprar?</summary><p>No. Solo te aviso del lanzamiento y te guardo el precio de la lista. Tú decides después.</p></details></div>
-  <div style="text-align:center;margin-top:40px"><a class="btn solid" href="#lista">Unirme a la lista prioritaria</a></div>
+  <div class="about">
+    <div class="ph"><img src="../img/mauto.webp" alt="Adrián Iglesias (Mauto) con su cámara en el bosque" loading="lazy" style="object-position:50% 20%"></div>
+    <div><div class="eyebrow">Quién te enseña</div><h2>Soy Adrián Iglesias (Mauto)</h2><p>Fotografío lo pequeño del bosque: setas, flores, musgos y brotes que casi nadie se para a mirar. Trabajo con enfoque manual, apilado de enfoque e iluminación artificial para sacar texturas y colores que a simple vista no se ven.</p><p>Comparto mi trabajo con una comunidad de miles de personas en redes y colaboro con marcas como SmallRig, AstrHori y Freewell. En este curso te enseño, sin guardarme nada, el proceso exacto que sigo en cada foto.</p><div class="stats"><div><b>20k+</b><span>Seguidores</span></div><div><b>100%</b><span>Enfoque manual</span></div><div><b>3</b><span>Marcas con las que colaboro</span></div></div></div>
+  </div>
 </section>
 
+<section>
+  <div class="head"><div class="eyebrow">Preguntas</div><h2>Antes de apuntarte</h2></div>
+  <div class="faq"><details><summary>¿Cuándo sale el curso?</summary><p>Muy pronto. Las personas de la lista serán las primeras en saberlo, por email, y las únicas con el precio de 59,90&nbsp;€.</p></details><details><summary>¿Cómo es el curso?</summary><p>Es un curso online grabado en vídeo: lo ves cuando quieras, a tu ritmo y tantas veces como necesites.</p></details><details><summary>¿Necesito un equipo caro?</summary><p>No hace falta. En el primer módulo te explico qué equipo necesitas de verdad y cómo sacarle partido al que ya tienes antes de gastar dinero.</p></details><details><summary>¿Apuntarme me obliga a comprar?</summary><p>No. Solo te aviso del lanzamiento y te reservo el precio de la lista. Después decides tú.</p></details></div>
+</section>
+
+<div class="final">
+  <img src="../img/helecho.webp" alt="" loading="lazy" style="object-position:50% 45%">
+  <div class="tx"><h2>Los pequeños mundos te están esperando</h2><p>Apúntate a la lista y sé de los primeros en aprender a fotografiarlos.</p><a class="btn gold" href="#lista">Quiero entrar en la lista</a></div>
+</div>
+
 <div class="mini">© <span id="y"></span> Mauto Iglesias · <a href="../">Volver a la web</a> · <a href="../privacidad/">Privacidad</a></div>
+<div class="sticky" id="st"><span>Lista prioritaria: <b>59,90&nbsp;€</b></span><a class="btn gold" href="#lista">Apuntarme</a></div>
 
 <script>
 {
@@ -461,7 +510,9 @@ header .bar{justify-content:space-between}.lnk{font-size:12px;font-weight:500;le
 const FORM_URL='';
 /* ======================== */
 const $=id=>document.getElementById(id);$('y').textContent=new Date().getFullYear();
-const T={"ok": "¡Listo! Te has apuntado. Revisa tu email para confirmar.", "err": "No se ha podido enviar. Inténtalo de nuevo en un momento.", "soon": "El formulario estará disponible muy pronto."};
+const T={"ok": "¡Listo! Ya estás en la lista. Revisa tu email para confirmar.", "err": "No se ha podido enviar. Inténtalo de nuevo en un momento.", "soon": "El formulario estará disponible muy pronto."};
+const io=new IntersectionObserver(es=>{const vis=es.some(e=>e.isIntersecting);$('st').classList.toggle('on',!vis)});
+io.observe($('top'));const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$('st').classList.remove('on')})});io2.observe($('f'));
 $('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('fm');
   if(!$('fe').value.includes('@')){$('fe').focus();return}
   if(!$('fc').checked){$('fc').focus();return}
