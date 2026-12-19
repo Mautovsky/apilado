@@ -469,7 +469,7 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
     </div>
     <form class="form" id="f" novalidate>
       <h3>Únete a la lista prioritaria</h3><p class="fl">Te escribiré en cuanto el curso esté listo, con tu acceso al precio de 59,90&nbsp;€.</p>
-      <label for="fn">Nombre</label><input type="text" id="fn" name="NOMBRE" autocomplete="given-name">
+      <label for="fn">Nombre</label><input type="text" id="fn" name="FIRSTNAME" autocomplete="given-name" required>
       <label for="fe">Email</label><input type="email" id="fe" name="EMAIL" autocomplete="email" required>
       <label for="fl">Tu nivel en macro</label><select id="fl" name="NIVEL"><option>Estoy empezando</option><option>Ya hago macro</option><option>Hago macro y apilado</option></select>
       <input class="hp" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -506,10 +506,10 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
 /* ====== EDITA AQUÍ ======
    FORM_URL: dirección del formulario de Brevo (la que empieza por https://...sibforms.com/serve/...).
    Vacío = el formulario muestra "muy pronto". */
-const FORM_URL='';
+const FORM_URL='https://5752a638.sibforms.com/serve/MUIFAKcirjIR9h0afCywX-RQCkzaBo4IQtf1FU5_uFYQr0ejhvVws0XPhZ2XcrhB2URFlbS0MBXeNUQcrCaFXdRF_ij3MpQ0qgGzSIDEoIAurkWbZjiNJxKNSzuXn_jZKgt1UqHYxZDUPMPBRHbhjHGEeu1ilo9_8hc5e-onkAVRGr05C52CZ9t-bkRjcciP3ma-MXwgM3tnHcJ4bQ==';
 /* ======================== */
 const $=id=>document.getElementById(id);$('y').textContent=new Date().getFullYear();
-const T={"ok": "¡Listo! Ya estás en la lista. Revisa tu email para confirmar.", "err": "No se ha podido enviar. Inténtalo de nuevo en un momento.", "soon": "El formulario estará disponible muy pronto."};
+const T={"ok": "¡Listo! Ya estás en la lista. Te avisaremos por email antes que a nadie.", "err": "No se ha podido enviar. Inténtalo de nuevo en un momento.", "soon": "El formulario estará disponible muy pronto."};
 const io=new IntersectionObserver(es=>{const vis=es.some(e=>e.isIntersecting);$('st').classList.toggle('on',!vis)});
 io.observe($('top'));const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$('st').classList.remove('on')})});io2.observe($('f'));
 $('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('fm');
