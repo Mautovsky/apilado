@@ -213,7 +213,9 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .sl,.gal img{transition:none}}
-.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1000px;margin:auto}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:1200px;margin:auto}
+.forms .new{background:var(--dark);color:#e9ece9}.forms .new p{color:#b9c2bb}.forms .new .pill{color:#d9b27a;border-color:#ffffff30}.forms .new .btn.solid{background:#9c6518;border-color:#9c6518}
+@media(max-width:1000px){.forms{grid-template-columns:minmax(0,1fr)}}
 .forms>div{background:#fff;padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start}
 .forms h3{font:400 clamp(26px,3vw,34px)/1.1 Jost;margin:14px 0 14px}.forms p{color:var(--mute);margin:0 0 26px}
 .forms .btn{margin-top:auto}
@@ -320,7 +322,7 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
   <div class="head">
     <div class="eyebrow" data-es="Formación" data-en="Training">Formación</div>
     <h2 data-es="Aprende macro conmigo" data-en="Learn macro with me">Aprende macro conmigo</h2>
-    <p class="lead" data-es="Clases a tu medida, de tú a tú o en grupo. Escríbeme y lo organizamos." data-en="Tailored lessons, one to one or in a group. Write to me and we'll set it up.">Clases a tu medida, de tú a tú o en grupo. Escríbeme y lo organizamos.</p>
+    <p class="lead" data-es="Clases a tu medida, de tú a tú o en grupo, y mi curso online para aprender a tu ritmo." data-en="Tailored lessons, one to one or in a group, and my online course to learn at your own pace.">Clases a tu medida, de tú a tú o en grupo, y mi curso online para aprender a tu ritmo.</p>
   </div>
   <div class="forms">
     <div>
@@ -334,6 +336,12 @@ dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width
       <h3 data-es="Formación en grupo" data-en="Group training">Formación en grupo</h3>
       <p data-es="Para grupos, asociaciones y clubes de fotografía. Cuéntame qué buscáis y preparo la formación." data-en="For groups, associations and photography clubs. Tell me what you're looking for and I'll prepare the training.">Para grupos, asociaciones y clubes de fotografía. Cuéntame qué buscáis y preparo la formación.</p>
       <a class="btn solid" href="mailto:mautophoto@gmail.com?subject=Formaci%C3%B3n%20en%20grupo" data-es="Pedir información" data-en="Ask for details">Pedir información</a>
+    </div>
+    <div class="new">
+      <span class="pill" data-es="Curso online · Listas abiertas" data-en="Online course · List open">Curso online · Listas abiertas</span>
+      <h3>Tiny Worlds</h3>
+      <p data-es="Mi curso online de macro manual: todo mi proceso, del bosque a la foto final. Apúntate a la lista prioritaria y consíguelo a precio de lanzamiento." data-en="My online manual macro course: my whole process, from the forest to the final photo. Join the priority list and get it at the launch price.">Mi curso online de macro manual: todo mi proceso, del bosque a la foto final. Apúntate a la lista prioritaria y consíguelo a precio de lanzamiento.</p>
+      <a class="btn solid" href="curso/" data-hes="curso/" data-hen="en/course/" data-es="Ver el curso" data-en="See the course">Ver el curso</a>
     </div>
   </div>
 </section>
@@ -403,7 +411,7 @@ const so=L.filter(l=>l.k!='email').map(l=>`<a href="${esc(l.h)}" target="_blank"
 $('soc').innerHTML=so;$('soc2').innerHTML=so;
 $('menuB').onclick=()=>$('nav').classList.add('open');$('menuX').onclick=()=>$('nav').classList.remove('open');
 $('nav').addEventListener('click',e=>{if(e.target.closest('a'))$('nav').classList.remove('open')});
-const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[l]);
+const set=l=>{document.documentElement.lang=l;document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[l]);document.querySelectorAll('[data-hes]').forEach(e=>e.href=l=='en'?e.dataset.hen:e.dataset.hes);
   $('les').classList.toggle('on',l=='es');$('len').classList.toggle('on',l=='en');try{localStorage.setItem('stk_lang',JSON.stringify(l))}catch(e){}};
 let lg='es';try{const v=localStorage.getItem('stk_lang');lg=v?JSON.parse(v):((navigator.language||'es').startsWith('es')?'es':'en')}catch(e){}
 $('les').onclick=()=>set('es');$('len').onclick=()=>set('en');
