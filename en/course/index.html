@@ -519,9 +519,10 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('fm');
   if(!$('fc').checked){$('fc').focus();return}
   if(!FORM_URL){m.textContent=T.soon;return}
   const fd=new FormData($('f'));fd.append('OPT_IN','1');fd.append('locale','en');
-  try{await fetch(FORM_URL,{method:'POST',body:fd,mode:'no-cors'});m.textContent=T.ok;$('f').reset()}catch(x){m.textContent=T.err}
+  try{await fetch(FORM_URL,{method:'POST',body:fd,mode:'no-cors'});m.textContent=T.ok;$('f').reset();window.mpTrack&&mpTrack('Lead')}catch(x){m.textContent=T.err}
 });
 }
 </script>
+<script src="/js/mp.js" defer></script>
 </body>
 </html>
