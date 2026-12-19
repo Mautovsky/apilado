@@ -1,7 +1,7 @@
 /* Píxel de Meta + aviso de cookies (solo páginas del curso).
    EDITA AQUÍ: pon el identificador del píxel entre las comillas. Vacío = no se carga nada ni sale aviso. */
 (function(){
-var ID='';
+var ID='1775245457275434';
 window.mpTrack=function(ev){if(window.fbq&&localStorage.getItem('mp_ok')=='1')fbq('track',ev)};
 if(!ID)return;
 var en=document.documentElement.lang=='en';
